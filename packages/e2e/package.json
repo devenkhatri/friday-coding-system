@@ -19,7 +19,7 @@
     "test:voice": "node --test test/voice.test.mjs"
   },
   "dependencies": {
-    "playwright": "1.62.1"
+    "playwright": "1.66.0"
   },
   "engines": {
     "node": ">=22"

@@ -1,0 +1,96 @@
+name: Bugfix
+description: >
+  Reproduce first, then fix the root cause, verify, and self-review. A fix without a reproduction is
+  a guess; this workflow refuses to guess.
+stages:
+  - id: reproduce
+    title: Reproduce
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    retry: 1
+    maxTurns: 60
+    prompt: >
+      Reproduce the bug end to end, as closely as possible to how an end user would hit it.
+
+      Write a failing test (or a runnable repro script if a test is impossible) that demonstrates
+      the bug.
+
+      Do not fix anything yet. Your summary must state exactly how the bug manifests and where the
+      fault lies.
+
+      If you cannot reproduce it, that is a failed stage; say what you tried.
+  - id: fix
+    title: Fix
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    retry: 1
+    maxTurns: 100
+    prompt: >
+      Fix the root cause of the reproduced bug, not the symptom.
+
+      The failing reproduction from the previous stage must now pass. Keep the fix as small as
+      correctness allows.
+  - id: verify
+    title: Verify
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    retry: 2
+    maxTurns: 60
+    prompt: |
+      Run the entire test suite, not just the new test. Fix any regressions.
+      Confirm the original reproduction passes and report final results in your summary.
+  - id: review
+    title: Self-review
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    maxTurns: 40
+    prompt: >
+      Review the full diff against the base branch. Check the fix is minimal, correct, and leaves no
+      debug residue.
+
+      Fix small issues directly and summarize the change for a human reviewer.
+  - id: sync
+    title: Sync with main
+    model: sonnet
+    permissionMode: acceptEdits
+    allowedTools:
+      - Read
+      - Glob
+      - Grep
+      - Edit
+      - Write
+      - Bash
+    gate: auto
+    retry: 1
+    maxTurns: 60
+    timeoutMin: 25
+    prompt: >-
+      Bring this branch up to date with its base branch before the PR is opened.
+
+      1. Commit all current work on this branch with a clear message (this stage is the explicit
+      exception to the no-commit rule).
+
+      2. Run "git fetch origin". If there is no origin remote, or the base branch has no commits
+      missing from this branch, report done with "already up to date".
+
+      3. Merge the latest base branch into this branch: git merge origin/<base branch named in your
+      working rules>.
+
+      4. If there are conflicts, resolve each one by understanding the intent of both sides and
+      keeping both behaviors working together. Never resolve a conflict by simply discarding the
+      base branch's side.
+
+      5. Conclude the merge commit, then run the project's typecheck/tests/build to prove the merged
+      result still works, and fix any breakage the merge introduced.
+
+      Your summary must state whether a merge happened, which files conflicted, and how each
+      conflict was resolved.
+finalize:
+  commit: true
+  pr: auto
+reflection:
+  model: haiku

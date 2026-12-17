@@ -1,0 +1,80 @@
+name: Release prep
+description: >
+  Assemble a release: changelog from what actually merged, version bump, and the tag left ready
+  to push. It stops short of publishing - cutting the release is a human's call, and this
+  workflow's job is to make that call a one-liner.
+stages:
+  - id: gather
+    title: Gather what shipped
+    model: opus
+    permissionMode: default
+    allowedTools:
+      - Read
+      - Glob
+      - Grep
+      - Bash
+    gate: auto
+    retry: 1
+    maxTurns: 60
+    timeoutMin: 25
+    prompt: >-
+      Work out what is in this release.
+
+      Find the last release tag (git tag, sorted by version) and list everything that landed since:
+      git log with merge commits, and the pull requests behind them if gh is available.
+
+      Group the changes the way a reader cares about them - what is new, what was fixed, what
+      changed in a way that will break them - not the way git happened to order them. Drop the
+      noise: version bumps, formatting passes, and merges of the base branch are not release notes.
+
+      Say plainly if nothing user-visible has landed, rather than padding a changelog to look busy.
+
+      Your summary is the raw material for the notes, so quote real PR titles and numbers.
+  - id: prepare
+    title: Bump and write the notes
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: human
+    retry: 1
+    maxTurns: 60
+    timeoutMin: 30
+    prompt: >-
+      Prepare the release in the repo.
+
+      1. Choose the version. Follow whatever scheme the project already uses, and let the changes
+      decide the increment: a breaking change is not a patch release. Say why you chose it.
+
+      2. Bump the version wherever the project keeps it - package.json, a manifest, a constant.
+      Find them all; a half-bumped repo ships wrong.
+
+      3. Write the release notes, in the project's existing changelog file if it has one and in your
+      summary if it does not. Write for someone deciding whether to upgrade: what changed for them,
+      and what they have to do about it. Never invent an entry that no commit supports.
+
+      4. Do not tag and do not push. Leave the tag command in your summary, exact and ready to
+      paste, so a human runs it deliberately.
+
+      A gate follows this stage: the notes and the version are what a human is approving.
+  - id: verify
+    title: Verify the build
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    retry: 2
+    maxTurns: 60
+    timeoutMin: 35
+    prompt: >-
+      Prove the thing about to be released actually builds.
+
+      Run the project's install, build, typecheck and full test suite from a clean state as far as
+      you reasonably can. Confirm the bumped version appears in the built output where it should.
+
+      Attach the build and test results as evidence, as text.
+
+      Any failure here stops the release: report it as a failed stage rather than leaving a broken
+      version bump on the branch.
+finalize:
+  commit: true
+  pr: auto
+reflection:
+  model: haiku

@@ -1,0 +1,91 @@
+name: Video
+description: >
+  Storyboard first with a human gate, then produce and render the cut against the brand kit. For any
+  video: an explainer from recorded flows, an ad from generated clips, or a cut of uploaded footage.
+target: video
+stages:
+  - id: plan
+    title: Storyboard
+    rung: think
+    permissionMode: default
+    gate: human
+    maxTurns: 40
+    memory:
+      categories: []
+    prompt: >
+      Read the ask, the attached files and the whole brand kit (the "Brand kit" section names every
+      file, staged under public/brand), then write the storyboard for this video as your reply. Ask a
+      FRIDAY_QUESTION when a must-have is missing: length, format (16:9, 9:16 or 1:1), audience, or
+      the call to action. Never invent a brand asset that is not in the kit; ask for it instead.
+
+      Begin with a fenced ```overview block a non-technical reviewer can approve from: "Headline:",
+      "Length:", "Format:", "Voice:", "Scenes:", "Generated:" (how many clips, stills, voice lines and
+      music cues will be generated, with the estimated cost worked out from the prices in the
+      Providers section and kept inside the budget left, or "none" when no provider is connected, and
+      then every scene comes from the kit, a recording or the composition) and "Effort:" (light, standard or deep, then " - " and one line saying why). Say in the
+      overview when the project has no brand kit and the video will use a neutral look.
+
+      Then one section per scene, with ids "01" to "NN" kept stable across versions: its duration
+      in seconds, its kind (title, caption, clip, picture or logo-outro, as README.md in this
+      workspace describes them), the visual and where it comes from (a kit file by part and name; a
+      product flow to record, as the steps a person would take; a generated clip with the provider
+      and the exact prompt; or the composition alone), the on-screen text, the script line the voice
+      reads, and the music cue.
+
+      Change nothing in this stage. Your summary must carry the headline, the format, the length
+      and the scene list, since the person approves from it.
+  - id: produce
+    title: Produce
+    rung: build
+    permissionMode: acceptEdits
+    gate: human
+    retry: 1
+    maxTurns: 120
+    timeoutMin: 60
+    memory:
+      categories: []
+    prompt: >
+      Produce the approved storyboard (the "Approved storyboard" section) in this video workspace.
+      Read README.md first: it is the contract for src/cut.json, the scene kinds, the theme and the
+      render. Save the approved storyboard as storyboard.md, word for word.
+
+      For each scene, obtain its visual under public/: a kit file is already staged under
+      public/brand; a product flow is recorded with friday-e2e only when FRIDAY_APP_URL is set, with
+      its recording copied into public/rec (otherwise use footage from the kit, or ask a
+      FRIDAY_QUESTION naming the scene); a generated clip, still, voice line or music cue comes from
+      friday-media into public/gen, only when the Providers section lists one and the storyboard says so:
+      friday-media clip|still|voice|music --out public/gen/<file> --scene <id> with the flags that
+      section shows; it prints one JSON line and you use its "file". When it fails: over_budget means
+      ask a FRIDAY_QUESTION naming the scene and what it would cost, so a person decides whether to
+      spend more (offer a kit asset or composition scene as the alternative);
+      vendor_refused means rephrase the prompt once, then fall back to a kit asset or the composition;
+      no_provider means use the kit. Say in your result which scenes fell back. Then write
+      src/cut.json from the storyboard: one scene per storyboard entry with the same id, title,
+      kind, duration, source, file, on-screen text and script line. Never edit src/theme.ts: Friday
+      writes it from the brand notes, and every colour and font must come from it.
+
+      Run npm run check until it passes, then npm run render in the foreground and wait for it to
+      exit. Every scene must match its storyboard entry in duration, text and source.
+
+      End with a FRIDAY_STAGE_RESULT whose evidence array has one item {"dir": "out", "manifest":
+      "manifest.json", "title": "<the headline>"}. A cut without out/video.mp4 is not done.
+    check:
+      command: npm run check
+      judge:
+        prompt: >
+          Compare each scene's still in out/ (scene-NN.png, taken halfway through the scene) against
+          its entry in storyboard.md and src/cut.json: the right visual and source, the duration as
+          written, the on-screen text present and legible, brand colours and fonts from
+          src/theme.ts, no placeholder or missing asset, and out/manifest.json naming video.mp4 with
+          one step per scene. The command check already ran the type check and the smoke render; do
+          not run them again. Report each scene that fails by its id.
+      rounds: 5
+      onExhausted: continue
+      escalate:
+        effort: xhigh
+finalize:
+  commit: true
+  pr: skip
+  sync: false
+reflection:
+  model: haiku

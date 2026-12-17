@@ -1,0 +1,49 @@
+name: Fix
+description: >
+  Reproduce first, then fix the root cause and prove it. A fix without a reproduction is a guess;
+  this workflow refuses to guess.
+stages:
+  - id: reproduce
+    title: Reproduce
+    rung: think
+    permissionMode: acceptEdits
+    gate: agent
+    retry: 1
+    maxTurns: 60
+    prompt: >
+      Reproduce the bug end to end, as closely as possible to how an end user would hit it.
+
+      Write a failing test (or a runnable repro script if a test is impossible) that demonstrates
+      the bug. Do not fix anything yet.
+
+      Your summary must state exactly how the bug manifests and where the fault lies. If you cannot
+      reproduce it, that is a failed stage; say what you tried.
+  - id: fix
+    title: Fix
+    rung: build
+    permissionMode: acceptEdits
+    retry: 1
+    maxTurns: 100
+    prompt: >
+      Fix the root cause of the reproduced bug, not the symptom, and keep the fix as small as
+      correctness allows. The failing reproduction from the previous stage must now pass.
+
+      Attach evidence on your stage result showing the bug is gone: the reproduction's output as
+      text, before and after, or a screenshot when the fix is visual.
+    check:
+      command: npm run typecheck && npm test
+      judge:
+        prompt: >
+          Decide whether this diff fixes the root cause rather than the symptom, whether the
+          reproduction from the previous stage now passes, and whether anything else could have
+          regressed.
+      rounds: 5
+      onExhausted: continue
+      escalate:
+        effort: xhigh
+finalize:
+  commit: true
+  pr: auto
+  sync: true
+reflection:
+  model: haiku

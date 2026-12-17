@@ -1,0 +1,32 @@
+{
+  "title": "Video workspace check",
+  "format": "16:9",
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "01",
+      "title": "Opening title",
+      "kind": "title",
+      "duration": 2.5,
+      "source": "composition",
+      "text": "Your video starts here",
+      "subtext": "Friday writes this cut from the approved storyboard"
+    },
+    {
+      "id": "02",
+      "title": "One caption",
+      "kind": "caption",
+      "duration": 2,
+      "source": "composition",
+      "text": "Every colour and font comes from the theme"
+    },
+    {
+      "id": "03",
+      "title": "Closing card",
+      "kind": "logo-outro",
+      "duration": 2,
+      "source": "composition",
+      "text": "The end"
+    }
+  ]
+}

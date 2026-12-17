@@ -1,0 +1,8 @@
+{
+  "error": {
+    "message": "Rate limit reached for requests",
+    "type": "rate_limit_error",
+    "param": null,
+    "code": "slow_down"
+  }
+}

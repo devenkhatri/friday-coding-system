@@ -1,0 +1,23 @@
+{
+  "b1c2d3e4-0000-4000-8000-000000000001": {
+    "outputs": {},
+    "status": {
+      "status_str": "error",
+      "completed": false,
+      "messages": [
+        ["execution_start", { "prompt_id": "b1c2d3e4-0000-4000-8000-000000000001" }],
+        [
+          "execution_error",
+          {
+            "prompt_id": "b1c2d3e4-0000-4000-8000-000000000001",
+            "node_id": "3",
+            "node_type": "KSampler",
+            "exception_message": "Allocation on device",
+            "exception_type": "torch.OutOfMemoryError",
+            "traceback": []
+          }
+        ]
+      ]
+    }
+  }
+}

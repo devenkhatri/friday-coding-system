@@ -1,0 +1,19 @@
+node_modules
+.claude
+**/dist
+coverage
+**/coverage
+packages/desktop/release
+packages/desktop/server
+packages/desktop/build
+packages/web/public
+data
+projects
+memory
+e2e-evidence
+verify-screenshots
+package-lock.json
+**/*.md
+**/*.yaml
+**/*.yml
+NVIDIA Corporation

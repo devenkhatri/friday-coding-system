@@ -1,0 +1,56 @@
+name: Release desktop app
+
+# Pushing a tag like v0.3.1 builds the desktop installers for Windows, macOS
+# and Linux and publishes them on one GitHub release, with notes generated from
+# the merged pull requests since the previous tag. Installed apps update from
+# that release. No secrets beyond the workflow's own GITHUB_TOKEN.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the release with generated notes (once)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release create "${GITHUB_REF_NAME}" --title "Friday ${GITHUB_REF_NAME#v}" --generate-notes
+          fi
+
+  build:
+    needs: release
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check the tag matches the desktop version
+        shell: bash
+        run: |
+          v=$(node -p "require('./packages/desktop/package.json').version")
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "tag ${GITHUB_REF_NAME} does not match packages/desktop version $v"; exit 1; }
+      - run: npm run build
+      - run: npm run build:server
+      - run: npm run build -w @friday/desktop
+      - name: Build and upload the installer
+        working-directory: packages/desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Unsigned macOS builds: no notarization until an Apple developer account exists.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npx electron-builder --config electron-builder.yml --publish always

@@ -1,0 +1,68 @@
+# Friday master data - a worked example.
+#
+# Copy this to data/seed.yaml (or wherever FRIDAY_SEED_FILE points), edit it, and
+# it is applied at every boot and by "npm run seed -w @friday/server".
+#
+# Seeding is create-only. A project that already exists is left exactly as it is
+# and only the difference between it and this file is reported, so a restart can
+# never quietly roll back a setting someone changed in the UI.
+#
+# The quickest way to write a real one is not to write it at all:
+#
+#   npm run seed -w @friday/server -- --export
+#
+# which dumps the current projects, repos, members and labels in this shape.
+
+version: 1
+
+projects:
+  # The name is the key. It is matched case-insensitively, and it is also the
+  # folder name under projects/ when no root_path is given.
+  - name: Acme
+
+    # Where this project's repositories live. Absolute. Leave it out to use the
+    # default slot under projects/<name>.
+    root_path: /home/you/code/acme
+
+    # Ticket prefix, e.g. ACME-14. Optional.
+    prefix: ACME
+
+    # Run settings, all optional; these are the defaults.
+    auto_run: false
+    max_concurrent: 2
+    max_run_cost: 0
+    auto_approve_plans: false
+
+    # The GitHub account runs push under, when more than one is connected.
+    github_account: null
+
+    # Which repo a new ticket starts against. Must name one of the repos below.
+    default_repo: acme-backend
+
+    # Matched against existing accounts by email. The seeder never creates users
+    # - an account has a password, and a password does not belong in a file you
+    # commit. An unknown email is skipped and reported.
+    members:
+      - email: you@example.com
+        role: admin
+
+    # A repo must already be a checkout on disk. One that is not is skipped with
+    # its path, so the report tells you exactly what to clone.
+    repos:
+      - name: acme-backend
+        path: /home/you/code/acme/acme-backend
+        default_branch: main
+      - name: acme-frontend
+        path: /home/you/code/acme/acme-frontend
+        default_branch: main
+      # A repo the agent may read but never change.
+      - name: acme-design-system
+        path: /home/you/code/acme/acme-design-system
+        is_reference: true
+
+    labels:
+      - { name: backend, color: '#6e8bff' }
+      - { name: frontend, color: '#f0a04b' }
+
+# Workflows are not listed here. They are seeded from packages/server/seed-workflows
+# into every project as it is created, including the ones this file creates.

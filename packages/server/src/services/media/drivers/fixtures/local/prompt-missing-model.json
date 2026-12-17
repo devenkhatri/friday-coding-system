@@ -1,0 +1,26 @@
+{
+  "error": {
+    "type": "prompt_outputs_failed_validation",
+    "message": "Prompt outputs failed validation",
+    "details": "",
+    "extra_info": {}
+  },
+  "node_errors": {
+    "37": {
+      "errors": [
+        {
+          "type": "value_not_in_list",
+          "message": "Value not in list",
+          "details": "unet_name: 'wan2.2_ti2v_5B_fp16.safetensors' not in []",
+          "extra_info": {
+            "input_name": "unet_name",
+            "input_config": [[], {}],
+            "received_value": "wan2.2_ti2v_5B_fp16.safetensors"
+          }
+        }
+      ],
+      "dependent_outputs": ["58"],
+      "class_type": "UNETLoader"
+    }
+  }
+}

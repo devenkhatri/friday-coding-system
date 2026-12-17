@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "message": "SUCCEED",
+  "request_id": "req-q1",
+  "data": {
+    "task_id": "task-abc-123456789",
+    "task_status": "processing",
+    "created_at": 1759190400000,
+    "updated_at": 1759190405000
+  }
+}

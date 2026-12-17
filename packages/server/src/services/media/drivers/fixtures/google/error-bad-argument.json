@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": 400,
+    "message": "durationSeconds must be 8 for this request.",
+    "status": "INVALID_ARGUMENT"
+  }
+}

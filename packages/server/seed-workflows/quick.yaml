@@ -1,0 +1,22 @@
+name: Quick
+description: >
+  One stage, no gates. For tiny, unambiguous changes such as copy edits, config tweaks, or one-line
+  fixes where review happens on the PR.
+stages:
+  - id: implement
+    title: Implement
+    rung: mechanical
+    permissionMode: acceptEdits
+    retry: 1
+    maxTurns: 50
+    prompt: |
+      Make the requested change. Keep it minimal and match the existing style.
+      If the repo has a fast test command, run it to make sure nothing broke.
+      If the request is actually NOT tiny and unambiguous, stop and say so in a FRIDAY_QUESTION
+      recommending the Feature or Fix workflow instead.
+finalize:
+  commit: true
+  pr: auto
+  sync: true
+reflection:
+  model: haiku

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "feature",
+    "name": "Feature",
+    "description": "Plan first with a human gate, then implement, test, and self-review. The default workflow for new functionality.",
+    "author": "friday",
+    "tags": ["development", "default"],
+    "version": "1.1.0",
+    "file": "workflows/feature.yaml"
+  },
+  {
+    "id": "bugfix",
+    "name": "Bugfix",
+    "description": "Reproduce first, then fix the root cause, verify, and self-review. A fix without a reproduction is a guess.",
+    "author": "friday",
+    "tags": ["development", "default"],
+    "version": "1.1.0",
+    "file": "workflows/bugfix.yaml"
+  },
+  {
+    "id": "quickfix",
+    "name": "Quickfix",
+    "description": "One stage, no gates. For tiny, unambiguous changes where review happens on the PR.",
+    "author": "friday",
+    "tags": ["development", "default"],
+    "version": "1.1.0",
+    "file": "workflows/quickfix.yaml"
+  },
+  {
+    "id": "refactor",
+    "name": "Refactor",
+    "description": "Safe structural change: plan it with a human gate, then refactor under a baseline check that runs the suite before and after and fails the round unless the two match.",
+    "author": "friday",
+    "tags": ["development", "quality"],
+    "version": "1.2.0",
+    "file": "workflows/refactor.yaml"
+  },
+  {
+    "id": "dependency-upgrade",
+    "name": "Dependency upgrade",
+    "description": "Survey what an upgrade breaks with a human gate, apply it, then verify the app still runs. For version bumps and framework migrations.",
+    "author": "friday",
+    "tags": ["maintenance"],
+    "version": "1.0.0",
+    "file": "workflows/dependency-upgrade.yaml"
+  },
+  {
+    "id": "release-prep",
+    "name": "Release prep",
+    "description": "Gather what changed since the last release, write the notes and bump the version behind a human gate, then verify the build.",
+    "author": "friday",
+    "tags": ["release"],
+    "version": "1.0.0",
+    "file": "workflows/release-prep.yaml"
+  },
+  {
+    "id": "docs",
+    "name": "Docs",
+    "description": "Write or update documentation from the code itself. Reads the repo, never trusts stale docs.",
+    "author": "friday",
+    "tags": ["documentation"],
+    "version": "1.1.0",
+    "file": "workflows/docs.yaml"
+  }
+]

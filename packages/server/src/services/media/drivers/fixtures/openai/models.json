@@ -1,0 +1,17 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "gpt-image-2.5-flare",
+      "object": "model",
+      "created": 1789000000,
+      "owned_by": "system"
+    },
+    {
+      "id": "gpt-4o-mini-tts",
+      "object": "model",
+      "created": 1742000000,
+      "owned_by": "system"
+    }
+  ]
+}

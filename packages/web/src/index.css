@@ -1,0 +1,695 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Friday design tokens, restyled onto shadcn/ui's convention: :root holds the
+ * light theme, .dark overrides it. ThemeProvider toggles the "dark" class on
+ * <html> (dark is Friday's default theme). Values carry over from before this
+ * migration, except light's green and yellow: light mode was unreachable until
+ * now, and the old ones sat under 3:1 contrast on a white panel.
+ */
+:root {
+  --radius: 0.5rem;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --panel-2: #f2f4f7;
+  --panel-3: #e9ecf2;
+  --border: #e3e6ec;
+  --border-2: #d4d9e2;
+  --text: #1b2130;
+  --text-strong: #0c0f16;
+  --muted: #5e6678;
+  --faint: #9aa2b2;
+  --accent: #4c6ef5;
+  --accent-fg: #ffffff;
+  --accent-hover: #3b5bdb;
+  --accent-soft: rgba(76, 110, 245, 0.1);
+  --green: #0d8f4f;
+  --green-soft: rgba(13, 143, 79, 0.12);
+  --red: #dc3d4c;
+  --red-soft: rgba(220, 61, 76, 0.1);
+  --yellow: #a86400;
+  --yellow-soft: rgba(168, 100, 0, 0.12);
+  --shadow: 0 10px 38px rgba(15, 22, 40, 0.14);
+  --shadow-sm: 0 2px 10px rgba(15, 22, 40, 0.08);
+  /* Brand: Dusk belongs to the orb (and "about you" lessons); Ember only to what is alive. */
+  --dusk: #8b5cf6;
+  --ember: #ff7a59;
+}
+
+.dark {
+  --bg: #0a0c10;
+  --panel: #12151c;
+  --panel-2: #171b24;
+  --panel-3: #1d222e;
+  --border: #232936;
+  --border-2: #2d3444;
+  --text: #e8ebf2;
+  --text-strong: #ffffff;
+  --muted: #8a93a6;
+  --faint: #5d6478;
+  --accent: #6e8bff;
+  --accent-fg: #ffffff;
+  --accent-hover: #82a0ff;
+  --accent-soft: rgba(110, 139, 255, 0.13);
+  --green: #3fce7c;
+  --green-soft: rgba(63, 206, 124, 0.13);
+  --red: #f0616d;
+  --red-soft: rgba(240, 97, 109, 0.12);
+  --yellow: #f2b13d;
+  --yellow-soft: rgba(242, 177, 61, 0.13);
+  --shadow: 0 10px 38px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --dusk: #a78bfa;
+  --ember: #ff8f70;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel-2);
+  --color-panel3: var(--panel-3);
+  --color-bord: var(--border);
+  --color-bord2: var(--border-2);
+  --color-ink: var(--text);
+  --color-ink-strong: var(--text-strong);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--green);
+  --color-ok-soft: var(--green-soft);
+  --color-danger: var(--red);
+  --color-danger-soft: var(--red-soft);
+  --color-warn: var(--yellow);
+  --color-warn-soft: var(--yellow-soft);
+  --color-dusk: var(--dusk);
+  --color-ember: var(--ember);
+
+  /*
+   * shadcn/ui semantic aliases, backed by the same tokens above, so components
+   * added with `npx shadcn add` render on Friday's palette untouched. One
+   * deliberate divergence: `accent` is Friday's brand blue (a solid fill), not
+   * shadcn's subtle hover surface, because the whole app already reads it that way.
+   */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-fg);
+  --color-secondary: var(--panel-2);
+  --color-secondary-foreground: var(--text);
+  --color-accent-foreground: var(--accent-fg);
+  --color-destructive: var(--red);
+  --color-destructive-foreground: #ffffff;
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--border-2);
+  --color-ring: var(--accent);
+
+  /* Same values Tailwind ships by default, re-derived from the --radius knob shadcn expects. */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, 'Cascadia Mono', monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The desktop assistant's floating window (main.tsx, /overlay): the window
+   itself is transparent, so the page must not paint a background over the
+   desktop behind it. Only the widget's own panel is opaque, and only the widget
+   takes the mouse - the shell lets clicks through everywhere else. */
+html.overlay-window,
+html.overlay-window body,
+html.overlay-window #root {
+  background: transparent;
+  overflow: hidden;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-2);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Form-control resets must live in the base layer: unlayered rules outrank
+   every Tailwind utility in v4, which silently ate text-color classes on
+   buttons (dark ink on accent fills in light theme). */
+@layer base {
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+/* Not on a dialog's own panel: Radix focuses the panel itself when a dialog
+   opens with nothing inside asking for focus, and after a deep link or a
+   reload the browser counts that as visible focus - a ring round the whole
+   dialog, and its corners squared off to 6px. The controls inside keep theirs. */
+:focus-visible:not([role='dialog']) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+/* ...and not the browser's own ring either. */
+[role='dialog']:focus-visible {
+  outline: none;
+}
+
+.fade-in {
+  animation: fadeIn 140ms ease-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pulse-dot {
+  animation: pulseDot 1.5s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/*
+ * Accent themes. The default accent is Friday's indigo, defined in the token
+ * blocks above; each data-accent value re-points the accent trio for light
+ * (:root) and dark (.dark). shadcn aliases derive from --accent via @theme
+ * inline, so everything - buttons, links, focus rings - follows the choice.
+ */
+/* Every accent carries white text on its fills (--accent-fg). The dark-theme
+   shades are saturated mid-tones chosen to hold white text AND stay readable
+   as link/icon color against the dark ground - never pastels. */
+:root[data-accent='violet'] {
+  --accent: #7c5cf0;
+  --accent-hover: #6a48e0;
+  --accent-soft: rgba(124, 92, 240, 0.12);
+  --accent-fg: #ffffff;
+}
+.dark[data-accent='violet'] {
+  --accent: #8b5cf6;
+  --accent-hover: #9d70fa;
+  --accent-soft: rgba(139, 92, 246, 0.16);
+  --accent-fg: #ffffff;
+}
+:root[data-accent='emerald'] {
+  --accent: #0d9163;
+  --accent-hover: #0b7a54;
+  --accent-soft: rgba(13, 145, 99, 0.12);
+  --accent-fg: #ffffff;
+}
+.dark[data-accent='emerald'] {
+  --accent: #059669;
+  --accent-hover: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.15);
+  --accent-fg: #ffffff;
+}
+:root[data-accent='amber'] {
+  --accent: #b45309;
+  --accent-hover: #92400e;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --accent-fg: #ffffff;
+}
+.dark[data-accent='amber'] {
+  --accent: #d97706;
+  --accent-hover: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.15);
+  --accent-fg: #ffffff;
+}
+:root[data-accent='rose'] {
+  --accent: #d6365c;
+  --accent-hover: #bf2a4f;
+  --accent-soft: rgba(214, 54, 92, 0.12);
+  --accent-fg: #ffffff;
+}
+.dark[data-accent='rose'] {
+  --accent: #f43f5e;
+  --accent-hover: #fb7185;
+  --accent-soft: rgba(244, 63, 94, 0.15);
+  --accent-fg: #ffffff;
+}
+:root[data-accent='sky'] {
+  --accent: #0673b8;
+  --accent-hover: #055e97;
+  --accent-soft: rgba(6, 115, 184, 0.12);
+  --accent-fg: #ffffff;
+}
+.dark[data-accent='sky'] {
+  --accent: #0ea5e9;
+  --accent-hover: #38bdf8;
+  --accent-soft: rgba(14, 165, 233, 0.15);
+  --accent-fg: #ffffff;
+}
+
+/*
+ * Touch ergonomics: controls revealed on hover must simply be visible where
+ * hover does not exist. Pair `hover-reveal` with a `group` parent, and
+ * `hover-fade` for opacity-based reveals.
+ */
+.hover-reveal {
+  display: none;
+}
+.group:hover .hover-reveal {
+  display: inline-flex;
+}
+.hover-fade {
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.group:hover .hover-fade {
+  opacity: 1;
+}
+@media (hover: none) {
+  .hover-reveal {
+    display: inline-flex;
+  }
+  .hover-fade {
+    opacity: 1;
+  }
+}
+
+/*
+ * Rendered Markdown, used by the plan preview. Tailwind's preflight strips
+ * heading, list and table styling, so this restores it on Friday's tokens
+ * rather than pulling in a typography plugin for one surface.
+ */
+.md-body {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.md-body > :first-child {
+  margin-top: 0;
+}
+.md-body > :last-child {
+  margin-bottom: 0;
+}
+.md-body h1,
+.md-body h2,
+.md-body h3,
+.md-body h4,
+.md-body h5,
+.md-body h6 {
+  color: var(--text-strong);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.35em 0 0.5em;
+}
+.md-body h1 {
+  font-size: 18px;
+}
+.md-body h2 {
+  font-size: 16px;
+}
+.md-body h3 {
+  font-size: 14.5px;
+}
+.md-body h4,
+.md-body h5,
+.md-body h6 {
+  font-size: 13.5px;
+}
+.md-body p {
+  margin: 0.7em 0;
+}
+.md-body ul,
+.md-body ol {
+  margin: 0.7em 0;
+  padding-left: 1.5em;
+}
+.md-body ul {
+  list-style: disc;
+}
+.md-body ol {
+  list-style: decimal;
+}
+.md-body li {
+  margin: 0.25em 0;
+}
+.md-body li::marker {
+  color: var(--faint);
+}
+.md-body li > ul,
+.md-body li > ol {
+  margin: 0.25em 0;
+}
+.md-body a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.md-body strong {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.md-body code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--panel-3);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.md-body pre {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0.8em 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.md-body pre code {
+  background: none;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.md-body blockquote {
+  border-left: 3px solid var(--border-2);
+  padding-left: 12px;
+  margin: 0.8em 0;
+  color: var(--muted);
+}
+.md-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.2em 0;
+}
+.md-body table {
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  display: block;
+  overflow-x: auto;
+}
+.md-body th,
+.md-body td {
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  text-align: left;
+}
+.md-body th {
+  background: var(--panel-3);
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.md-body input[type='checkbox'] {
+  margin-right: 0.4em;
+  vertical-align: middle;
+}
+
+/* Installed-app niceties: respect the phone notch in standalone mode. */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- Friday assistant: orb, waveform, panel ---------- */
+
+/* The orb keeps its own colors on every theme and accent: Friday Blue, Dusk, a touch of Ember. */
+.orb {
+  --orb-a: #6e8bff;
+  --orb-b: var(--dusk);
+  --orb-c: var(--ember);
+}
+.orb-core {
+  background:
+    radial-gradient(circle at 35% 30%, #ffffff66 0, transparent 38%),
+    conic-gradient(from 210deg, var(--orb-a), var(--orb-b), var(--orb-c) 75%, var(--orb-a));
+  box-shadow:
+    0 0 0 1px #ffffff22 inset,
+    0 6px 22px color-mix(in srgb, var(--orb-a) 45%, transparent);
+  animation: orb-breathe 3.6s ease-in-out infinite;
+}
+.orb-ring {
+  border: 1.5px solid color-mix(in srgb, var(--orb-a) 55%, transparent);
+  opacity: 0;
+  transform: scale(1);
+}
+.orb-listening .orb-ring {
+  animation: orb-ripple 1.8s ease-out infinite;
+}
+.orb-listening .orb-ring-2 {
+  animation-delay: 0.9s;
+}
+.orb-thinking .orb-core {
+  animation:
+    orb-spin 1.1s linear infinite,
+    orb-breathe 3.6s ease-in-out infinite;
+}
+.orb-speaking .orb-core {
+  animation: orb-talk 0.55s ease-in-out infinite;
+}
+.orb-idle .orb-core,
+.orb-closed .orb-core {
+  animation: orb-breathe 3.6s ease-in-out infinite;
+}
+/* Standby (step 5.3): the wake word is still listening, but nobody is
+   talking - a slower, quieter pulse than idle's breathe, so the two read as
+   clearly different states at a glance rather than as the same orb doing
+   nothing. Distinct from listening's ripple, which only ever means "the mic
+   just heard something". */
+.orb-standby .orb-core {
+  animation: orb-standby-pulse 5s ease-in-out infinite;
+}
+.fab-orb {
+  position: fixed;
+}
+.fab-orb .orb {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.fab-orb .orb-core {
+  animation: orb-breathe 4s ease-in-out infinite;
+}
+
+/* The orb is fixed to the bottom-right corner of every page (right-5 bottom-5
+   size-13 on the button above), which is exactly where a compose box puts its
+   Send button. Anything anchored in that corner reserves the orb's footprint with
+   this class, so the two are never stacked on top of each other and the numbers
+   live next to the orb's own geometry rather than being guessed page by page. */
+.assistant-gutter {
+  padding-right: 84px;
+} /* 52px orb + 20px inset + 12px breathing room */
+@media (max-width: 639px) {
+  .assistant-gutter {
+    padding-right: 76px;
+  }
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: saturate(1);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: saturate(1.25);
+  }
+}
+@keyframes orb-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orb-talk {
+  0%,
+  100% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+@keyframes orb-standby-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: saturate(0.7) brightness(0.92);
+  }
+  50% {
+    transform: scale(1.03);
+    filter: saturate(0.85) brightness(1);
+  }
+}
+
+.waveform i {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  height: 4px;
+  opacity: 0.55;
+  transition: height 0.2s;
+}
+.waveform.is-active i {
+  animation: wave 0.9s ease-in-out infinite;
+  opacity: 1;
+}
+.waveform.is-active i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.waveform.is-active i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.waveform.is-active i:nth-child(4) {
+  animation-delay: 0.36s;
+}
+.waveform.is-active i:nth-child(5) {
+  animation-delay: 0.48s;
+}
+@keyframes wave {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 18px;
+  }
+}
+
+.thinking-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.thinking-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: dot 1.2s ease-in-out infinite;
+}
+.thinking-dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.thinking-dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.assistant-panel {
+  animation: panel-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-core,
+  .orb-ring,
+  .waveform i,
+  .thinking-dots i,
+  .assistant-panel {
+    animation: none !important;
+  }
+}
+
+.voice-hud {
+  animation: hud-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes hud-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The thinking phrase fades in each time it changes. */
+.thinking-word {
+  display: inline-block;
+  animation: word-in 0.35s ease-out;
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The floating orb follows the assistant's state; when it is working the sparkle fades so the spin reads. */
+.fab-orb .orb-thinking + svg {
+  opacity: 0.35;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thinking-word {
+    animation: none;
+  }
+}

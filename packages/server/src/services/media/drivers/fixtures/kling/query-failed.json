@@ -1,0 +1,12 @@
+{
+  "code": 0,
+  "message": "SUCCEED",
+  "request_id": "req-q3",
+  "data": {
+    "task_id": "task-abc-123456789",
+    "task_status": "failed",
+    "task_status_msg": "Content did not pass the safety review",
+    "created_at": 1759190400000,
+    "updated_at": 1759190460000
+  }
+}

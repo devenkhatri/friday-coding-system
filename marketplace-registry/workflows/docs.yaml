@@ -1,0 +1,75 @@
+name: Docs
+description: >
+  Write or update documentation from the code itself: READMEs, setup guides, API references. Reads
+  the repo, never trusts stale docs.
+stages:
+  - id: research
+    title: Research
+    model: sonnet
+    permissionMode: default
+    gate: auto
+    maxTurns: 40
+    prompt: |
+      Read the code relevant to the requested documentation. Build an accurate picture of
+      current behavior, flags, endpoints, and setup steps. Note anywhere existing docs
+      contradict the code; the code is the truth.
+  - id: write
+    title: Write
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    retry: 1
+    maxTurns: 60
+    prompt: |
+      Write the documentation. Match the repository's existing doc style and structure.
+      Every command, path, and code sample must be copy-paste correct against the current code.
+  - id: review
+    title: Fact-check
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    maxTurns: 40
+    prompt: |
+      Re-verify every factual claim in the new docs against the code. Fix inaccuracies.
+      Check all links and sample commands.
+  - id: sync
+    title: Sync with main
+    model: sonnet
+    permissionMode: acceptEdits
+    allowedTools:
+      - Read
+      - Glob
+      - Grep
+      - Edit
+      - Write
+      - Bash
+    gate: auto
+    retry: 1
+    maxTurns: 60
+    timeoutMin: 25
+    prompt: >-
+      Bring this branch up to date with its base branch before the PR is opened.
+
+      1. Commit all current work on this branch with a clear message (this stage is the explicit
+      exception to the no-commit rule).
+
+      2. Run "git fetch origin". If there is no origin remote, or the base branch has no commits
+      missing from this branch, report done with "already up to date".
+
+      3. Merge the latest base branch into this branch: git merge origin/<base branch named in your
+      working rules>.
+
+      4. If there are conflicts, resolve each one by understanding the intent of both sides and
+      keeping both behaviors working together. Never resolve a conflict by simply discarding the
+      base branch's side.
+
+      5. Conclude the merge commit, then run the project's typecheck/tests/build to prove the merged
+      result still works, and fix any breakage the merge introduced.
+
+      Your summary must state whether a merge happened, which files conflicted, and how each
+      conflict was resolved.
+finalize:
+  commit: true
+  pr: auto
+reflection:
+  model: haiku

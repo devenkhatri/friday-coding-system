@@ -1,0 +1,18 @@
+{
+  "name": "models/veo-3.1-generate-preview/operations/abc123def456",
+  "done": true,
+  "response": {
+    "generateVideoResponse": {
+      "generatedSamples": [
+        {
+          "video": {
+            "uri": "https://generativelanguage.googleapis.com/v1beta/files/xyz789:download?alt=media",
+            "mimeType": "video/mp4"
+          }
+        }
+      ],
+      "raiMediaFilteredCount": 0,
+      "raiMediaFilteredReasons": []
+    }
+  }
+}

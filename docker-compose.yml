@@ -1,0 +1,54 @@
+services:
+  friday:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_PLAYWRIGHT: ${INSTALL_PLAYWRIGHT:-false}
+    container_name: friday
+    restart: unless-stopped
+    shm_size: "1gb"
+    ports:
+      - "${FRIDAY_PORT:-4520}:${FRIDAY_PORT:-4520}"
+    environment:
+      FRIDAY_PORT: ${FRIDAY_PORT:-4520}
+      FRIDAY_HOST: ${FRIDAY_HOST:-0.0.0.0}
+      FRIDAY_LOG_LEVEL: ${FRIDAY_LOG_LEVEL:-info}
+      FRIDAY_DATA_DIR: ${FRIDAY_DATA_DIR:-/app/data}
+      FRIDAY_DB_FILE: ${FRIDAY_DB_FILE:-/app/data/friday.db}
+      FRIDAY_PROJECTS_DIR: ${FRIDAY_PROJECTS_DIR:-/app/projects}
+      FRIDAY_MEMORY_DIR: ${FRIDAY_MEMORY_DIR:-/app/memory}
+      FRIDAY_SEED_FILE: ${FRIDAY_SEED_FILE:-/app/data/seed.yaml}
+      FRIDAY_BROWSER_HEADLESS: ${FRIDAY_BROWSER_HEADLESS:-1}
+      FRIDAY_BROWSER_CHANNEL: ${FRIDAY_BROWSER_CHANNEL:-bundled}
+      GIT_USER_NAME: ${GIT_USER_NAME:-}
+      GIT_USER_EMAIL: ${GIT_USER_EMAIL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - friday_data:/app/data
+      - friday_projects:/app/projects
+      - friday_memory:/app/memory
+      - friday_claude:/home/friday/.claude
+      - friday_gh:/home/friday/.config/gh
+      # Optional: mount an existing host Claude config or local repos directory
+      # - ~/.claude:/home/friday/.claude
+      # - ~/code:/workspace
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:' + (process.env.FRIDAY_PORT || 4520) + '/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  friday_data:
+  friday_projects:
+  friday_memory:
+  friday_claude:
+  friday_gh:

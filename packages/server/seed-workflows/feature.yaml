@@ -1,0 +1,68 @@
+name: Feature
+description: >
+  Plan first with a human gate, then implement and verify the change against the running product. The
+  default workflow for new functionality.
+stages:
+  - id: plan
+    title: Plan
+    rung: think
+    permissionMode: default
+    gate: human
+    maxTurns: 40
+    scope: auto
+    prompt: >
+      Study the repository and produce a concise implementation plan for the task: which files you
+      will change, the approach, edge cases, and how the change will be tested. When the project has
+      more than one repository, name which repositories the change touches and what each one gets.
+      Keep it decision-ready, and modify nothing in this stage.
+
+      Begin your reply with a fenced ```overview code block a non-technical reviewer can approve
+      from without reading the rest: seven lines, "Headline:", "Goal:", "Changes:", "Decisions:",
+      "Risks:", "Checks:" and "Effort:", each one to two plain-language sentences. Changes names the
+      areas or files touched, not a step-by-step list. Effort is light, standard or deep - how much
+      thinking the rest of this task is worth now you have read the code - then " - " and one line
+      saying why. Then write the full plan as normal.
+
+      Your summary must contain the essence of the plan, since the human approves from it.
+  - id: implement
+    title: Implement
+    rung: build
+    permissionMode: acceptEdits
+    retry: 1
+    maxTurns: 100
+    timeoutMin: 30
+    prompt: >
+      Implement the approved plan from the plan stage. Keep the change minimal and clean, match the
+      existing code style, add or update tests so the new behaviour is covered, and update the docs
+      if the repo has them.
+    check:
+      command: npm run typecheck && npm test
+      judge:
+        prompt: >
+          Verify the implementation against the task and the approved plan: wrong behaviour, missed
+          requirements, unhandled edge cases, security or data-loss risks, and leftover debug code.
+      rounds: 5
+      onExhausted: continue
+      escalate:
+        effort: xhigh
+  - id: verify
+    title: Verify
+    rung: build
+    permissionMode: acceptEdits
+    gate: agent
+    maxTurns: 60
+    timeoutMin: 30
+    app: true
+    continueSession: true
+    memory:
+      categories: []
+    prompt: >
+      Verify this task's user-visible behaviour and attach what you captured as evidence. Record a flow
+      against the product Friday started for you when the change shows there; when it does not, prove the
+      behaviour whatever way fits this change and say why you chose it.
+finalize:
+  commit: true
+  pr: auto
+  sync: true
+reflection:
+  model: haiku

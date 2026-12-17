@@ -1,0 +1,15 @@
+{
+  "code": 0,
+  "message": "SUCCEED",
+  "request_id": "req-q2",
+  "data": {
+    "task_id": "task-abc-123456789",
+    "task_status": "succeed",
+    "task_status_msg": "",
+    "created_at": 1759190400000,
+    "updated_at": 1759190460000,
+    "task_result": {
+      "videos": [{ "id": "vid-1", "url": "https://cdn.klingai.example/out/clip.mp4", "duration": "5.0" }]
+    }
+  }
+}

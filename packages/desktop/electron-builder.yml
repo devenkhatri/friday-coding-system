@@ -1,0 +1,51 @@
+appId: com.friday.workplace
+productName: Friday
+copyright: Friday AI Workplace
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - package.json
+extraResources:
+  - from: server
+    to: server
+  - from: seed-workflows
+    to: seed-workflows
+  - from: video-template
+    to: video-template
+  - from: ../web/dist
+    to: web
+  - from: build
+    to: build
+    filter: ["icon.*", "tray-*.png"]
+asar: true
+publish:
+  provider: github
+  owner: jwalkoshti21
+  repo: friday
+  private: true
+  releaseType: release
+win:
+  target: [nsis]
+  icon: build/icon.png
+  artifactName: Friday-Setup-${version}.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  runAfterFinish: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+mac:
+  target: [dmg, zip]
+  icon: build/icon.png
+  category: public.app-category.developer-tools
+  artifactName: Friday-${version}-${arch}.${ext}
+linux:
+  # The package name is @friday/desktop, which is not a legal Linux binary name.
+  executableName: friday
+  target: [AppImage, deb]
+  icon: build/icon.png
+  category: Development
+  artifactName: Friday-${version}.${ext}

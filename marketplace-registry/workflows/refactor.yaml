@@ -1,0 +1,70 @@
+name: Refactor
+description: >
+  Restructure code without changing what it does. The suite runs before and after, and the two
+  runs matching is the evidence - which is the only thing that separates a refactor from a
+  rewrite that happens to compile.
+stages:
+  - id: plan
+    title: Plan
+    model: opus
+    permissionMode: default
+    allowedTools:
+      - Read
+      - Glob
+      - Grep
+      - Bash
+    gate: human
+    retry: 1
+    maxTurns: 70
+    timeoutMin: 30
+    prompt: >-
+      Plan the restructuring. Read the code and its callers first.
+
+      Say what shape it has now, what shape it should have, and the ordered steps to get from one to
+      the other with the suite passing at every step. Name every call site that moves.
+
+      Be explicit about what is NOT changing: this workflow's contract is that behaviour is
+      identical afterwards, so anything you think should also be fixed belongs in a separate ticket,
+      named in your summary rather than done here.
+
+      Begin your reply with a fenced ```overview code block a non-technical reviewer can approve
+      from without reading the rest: six lines, "Headline:", "Goal:", "Changes:", "Decisions:",
+      "Risks:", and "Checks:", each one to two plain-language sentences. Changes names the areas
+      or files touched, not the ordered steps. Then write the full plan as normal.
+  - id: refactor
+    title: Refactor
+    model: sonnet
+    permissionMode: acceptEdits
+    retry: 2
+    maxTurns: 100
+    timeoutMin: 45
+    prompt: >-
+      Carry out the approved plan.
+
+      Change structure, never behaviour. Do not fix bugs you notice, do not tighten types beyond
+      what the move requires, do not rename things the plan did not name. If you find a real bug,
+      leave it and report it.
+
+      Existing tests must not be edited to make them pass. If a test needs to change because it was
+      testing the old structure directly rather than the behaviour, say so explicitly in your
+      summary - that is the one case a human needs to see.
+
+      This stage's check is a baseline check: Friday runs the suite on the base branch before you
+      start and again on your work, and the round fails unless the two results match exactly. A
+      test that now passes is as much a failure as one that now fails; both mean behaviour changed.
+    check:
+      command: npm test
+      baseline: true
+      judge:
+        model: opus
+        prompt: >
+          Verify that this refactor changed structure and nothing else. Look for behaviour changes
+          hiding in the move: altered conditions, dropped branches, changed defaults, reordered
+          side effects, and edited tests that now assert something different.
+      rounds: 5
+      onExhausted: continue
+finalize:
+  commit: true
+  pr: auto
+reflection:
+  model: haiku

@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/brand/
+public/gen/
+public/rec/
+.friday/

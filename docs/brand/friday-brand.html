@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Friday Brand Book</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------- tokens: light on :root, dark under system and explicit toggle ---------- */
+      :root {
+        --bg: #f3f5f8;
+        --panel: #ffffff;
+        --panel-2: #eef1f5;
+        --panel-3: #e4e8ef;
+        --border: #dfe3ea;
+        --border-2: #cfd5df;
+        --ink: #1a2030;
+        --ink-strong: #0c0f16;
+        --muted: #5e6678;
+        --faint: #98a0b0;
+        --blue: #4c6ef5;
+        --blue-hover: #3b5bdb;
+        --blue-soft: rgba(76, 110, 245, 0.1);
+        --on-blue: #ffffff;
+        --dusk: #8b5cf6;
+        --ember: #ff7a59;
+        --ok: #0d8f4f;
+        --ok-soft: rgba(13, 143, 79, 0.12);
+        --warn: #a86400;
+        --warn-soft: rgba(168, 100, 0, 0.12);
+        --danger: #dc3d4c;
+        --danger-soft: rgba(220, 61, 76, 0.1);
+        --shadow: 0 12px 40px rgba(15, 22, 40, 0.14);
+        --shadow-sm: 0 2px 10px rgba(15, 22, 40, 0.08);
+        --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+        --sans: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+        --mono: 'JetBrains Mono', Consolas, 'Cascadia Mono', monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #0b0d12;
+          --panel: #12151c;
+          --panel-2: #171b24;
+          --panel-3: #1d222e;
+          --border: #232936;
+          --border-2: #2d3444;
+          --ink: #e8ebf2;
+          --ink-strong: #ffffff;
+          --muted: #8a93a6;
+          --faint: #5d6478;
+          --blue: #6e8bff;
+          --blue-hover: #82a0ff;
+          --blue-soft: rgba(110, 139, 255, 0.13);
+          --dusk: #a78bfa;
+          --ember: #ff8f70;
+          --ok: #3fce7c;
+          --ok-soft: rgba(63, 206, 124, 0.13);
+          --warn: #f2b13d;
+          --warn-soft: rgba(242, 177, 61, 0.13);
+          --danger: #f0616d;
+          --danger-soft: rgba(240, 97, 109, 0.12);
+          --shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+          --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+      :root[data-theme='dark'] {
+        --bg: #0b0d12;
+        --panel: #12151c;
+        --panel-2: #171b24;
+        --panel-3: #1d222e;
+        --border: #232936;
+        --border-2: #2d3444;
+        --ink: #e8ebf2;
+        --ink-strong: #ffffff;
+        --muted: #8a93a6;
+        --faint: #5d6478;
+        --blue: #6e8bff;
+        --blue-hover: #82a0ff;
+        --blue-soft: rgba(110, 139, 255, 0.13);
+        --dusk: #a78bfa;
+        --ember: #ff8f70;
+        --ok: #3fce7c;
+        --ok-soft: rgba(63, 206, 124, 0.13);
+        --warn: #f2b13d;
+        --warn-soft: rgba(242, 177, 61, 0.13);
+        --danger: #f0616d;
+        --danger-soft: rgba(240, 97, 109, 0.12);
+        --shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      }
+
+      /* Fixed "stage" palettes used by the side-by-side light/dark demos, so both grounds show whatever the viewer's theme is. */
+      .stage-light {
+        --bg: #f3f5f8;
+        --panel: #fff;
+        --panel-2: #eef1f5;
+        --panel-3: #e4e8ef;
+        --border: #dfe3ea;
+        --border-2: #cfd5df;
+        --ink: #1a2030;
+        --ink-strong: #0c0f16;
+        --muted: #5e6678;
+        --faint: #98a0b0;
+        --blue: #4c6ef5;
+        --blue-hover: #3b5bdb;
+        --blue-soft: rgba(76, 110, 245, 0.1);
+        --dusk: #8b5cf6;
+        --ember: #ff7a59;
+        --ok: #0d8f4f;
+        --ok-soft: rgba(13, 143, 79, 0.12);
+        --warn: #a86400;
+        --warn-soft: rgba(168, 100, 0, 0.12);
+        --danger: #dc3d4c;
+        --danger-soft: rgba(220, 61, 76, 0.1);
+        --shadow: 0 12px 40px rgba(15, 22, 40, 0.14);
+        --shadow-sm: 0 2px 10px rgba(15, 22, 40, 0.08);
+        color-scheme: light;
+      }
+      .stage-dark {
+        --bg: #0b0d12;
+        --panel: #12151c;
+        --panel-2: #171b24;
+        --panel-3: #1d222e;
+        --border: #232936;
+        --border-2: #2d3444;
+        --ink: #e8ebf2;
+        --ink-strong: #fff;
+        --muted: #8a93a6;
+        --faint: #5d6478;
+        --blue: #6e8bff;
+        --blue-hover: #82a0ff;
+        --blue-soft: rgba(110, 139, 255, 0.13);
+        --dusk: #a78bfa;
+        --ember: #ff8f70;
+        --ok: #3fce7c;
+        --ok-soft: rgba(63, 206, 124, 0.13);
+        --warn: #f2b13d;
+        --warn-soft: rgba(242, 177, 61, 0.13);
+        --danger: #f0616d;
+        --danger-soft: rgba(240, 97, 109, 0.12);
+        --shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        color: var(--ink-strong);
+        text-wrap: balance;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      h1 {
+        font-size: clamp(38px, 5vw, 64px);
+        font-weight: 800;
+        line-height: 1.02;
+      }
+      h2 {
+        font-size: 28px;
+        font-weight: 700;
+      }
+      h3 {
+        font-size: 17px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0;
+        max-width: 62ch;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      code,
+      .mono {
+        font-family: var(--mono);
+        font-size: 0.92em;
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        min-height: 100vh;
+      }
+      nav.index {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 28px 22px;
+        border-right: 1px solid var(--border);
+        background: var(--panel);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      nav.index .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 22px;
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--ink-strong);
+      }
+      nav.index a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      nav.index a:hover {
+        background: var(--panel-2);
+        color: var(--ink);
+      }
+      nav.index .theme {
+        margin-top: auto;
+        display: flex;
+        gap: 6px;
+      }
+      nav.index .theme button {
+        flex: 1;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid var(--border-2);
+        background: var(--panel);
+        color: var(--ink);
+        font: inherit;
+        font-size: 12.5px;
+        cursor: pointer;
+      }
+      nav.index .theme button[aria-pressed='true'] {
+        background: var(--blue);
+        color: var(--on-blue);
+        border-color: var(--blue);
+      }
+      main {
+        padding: 48px 56px 120px;
+        max-width: 1180px;
+      }
+      section {
+        padding: 56px 0;
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        gap: 22px;
+      }
+      section:first-child {
+        padding-top: 0;
+      }
+      .lead {
+        font-size: 17px;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+
+      /* hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 56px;
+      }
+      .hero-mark {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        border-radius: 28px;
+        background: radial-gradient(120% 120% at 20% 10%, var(--blue-soft), transparent 60%), var(--panel);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      /* two-ground demos */
+      .grounds {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .ground {
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        display: grid;
+        gap: 16px;
+      }
+      .ground .label {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      /* swatches */
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .swatch {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--panel);
+      }
+      .swatch .chip {
+        height: 74px;
+      }
+      .swatch .meta {
+        padding: 10px 12px;
+        display: grid;
+        gap: 2px;
+      }
+      .swatch .name {
+        font-weight: 600;
+        font-size: 13.5px;
+        color: var(--ink-strong);
+      }
+      .swatch .hex {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .swatch .use {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* type */
+      .typespec {
+        display: grid;
+        gap: 14px;
+      }
+      .typespec .line {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        align-items: baseline;
+        gap: 18px;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--border);
+      }
+      .typespec .spec {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+
+      /* components */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 9px;
+        border: 1px solid var(--border-2);
+        background: var(--panel);
+        color: var(--ink);
+        font: inherit;
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .btn.primary {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--on-blue);
+      }
+      .btn.primary:hover {
+        background: var(--blue-hover);
+      }
+      .btn.danger {
+        color: var(--danger);
+        border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 22px;
+        padding: 0 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid transparent;
+      }
+      .badge.ok {
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+      .badge.warn {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+      .badge.danger {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .badge.blue {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: grid;
+        gap: 8px;
+        box-shadow: var(--shadow-sm);
+      }
+      .card .title {
+        font-weight: 600;
+        color: var(--ink-strong);
+        font-size: 14px;
+      }
+      .card .id {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--faint);
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .dot.live {
+        background: var(--ember);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--ember) 22%, transparent);
+      }
+
+      /* orb */
+      .orb {
+        position: relative;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .orb::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.55) 0, transparent 40%),
+          conic-gradient(from 210deg, var(--blue), var(--dusk), var(--ember) 75%, var(--blue));
+        box-shadow:
+          0 8px 26px color-mix(in srgb, var(--blue) 45%, transparent),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+        animation: breathe 3.6s ease-in-out infinite;
+      }
+      .orb.listening::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1.5px solid color-mix(in srgb, var(--blue) 55%, transparent);
+        animation: ripple 1.8s ease-out infinite;
+      }
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.04);
+          filter: saturate(1.2);
+        }
+      }
+      @keyframes ripple {
+        from {
+          opacity: 0.7;
+          transform: scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: scale(1.9);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .orb::before,
+        .orb::after {
+          animation: none;
+        }
+      }
+
+      /* app mockups */
+      .app {
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--bg);
+        box-shadow: var(--shadow);
+        font-size: 13px;
+      }
+      .app .topbar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 50px;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--border);
+        background: var(--panel);
+      }
+      .app .tabs {
+        display: flex;
+        gap: 2px;
+      }
+      .app .tabs span {
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .app .tabs span.active {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+      .app .body {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+        padding: 14px;
+        min-height: 250px;
+      }
+      .app .col h4 {
+        margin: 0 0 8px;
+        font-family: var(--display);
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+      .app .col .card {
+        padding: 10px 12px;
+        margin-bottom: 8px;
+      }
+      .hud {
+        position: relative;
+        margin: 14px;
+        margin-left: auto;
+        width: 380px;
+        background: color-mix(in srgb, var(--panel) 88%, transparent);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 12px 14px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        box-shadow: var(--shadow);
+      }
+      .hud .said {
+        font-size: 12px;
+        color: var(--muted);
+        font-style: italic;
+      }
+      .hud .reply {
+        font-family: var(--display);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink-strong);
+        margin-top: 2px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 22px;
+        padding: 0 9px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
+        background: var(--ok-soft);
+        color: var(--ink);
+        border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent);
+        margin-top: 6px;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13.5px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      td code {
+        background: var(--panel-2);
+        padding: 1px 6px;
+        border-radius: 5px;
+      }
+      .tablewrap {
+        overflow-x: auto;
+      }
+      .note {
+        border-left: 3px solid var(--blue);
+        padding: 8px 14px;
+        background: var(--blue-soft);
+        border-radius: 0 10px 10px 0;
+        color: var(--ink);
+        font-size: 14px;
+      }
+      .icons {
+        display: flex;
+        gap: 22px;
+        align-items: flex-end;
+        flex-wrap: wrap;
+      }
+      .icons figure {
+        margin: 0;
+        display: grid;
+        gap: 6px;
+        justify-items: center;
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        nav.index {
+          position: static;
+          height: auto;
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        nav.index .theme {
+          margin: 0;
+        }
+        main {
+          padding: 28px 18px 80px;
+        }
+        .hero,
+        .grounds {
+          grid-template-columns: 1fr;
+        }
+        .app .body {
+          grid-template-columns: 1fr;
+        }
+        .hud {
+          width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- The mark, defined once and reused everywhere on this page. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="orbGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6e8bff" />
+          <stop offset=".55" stop-color="#a78bfa" />
+          <stop offset="1" stop-color="#ff7a59" />
+        </linearGradient>
+        <radialGradient id="orbShine" cx=".35" cy=".28" r=".6">
+          <stop offset="0" stop-color="#fff" stop-opacity=".55" />
+          <stop offset=".45" stop-color="#fff" stop-opacity="0" />
+        </radialGradient>
+        <!-- Mark: two lanes and the orb. Drawn on a 64 grid. -->
+        <symbol id="mark" viewBox="0 0 64 64">
+          <rect x="12" y="10" width="40" height="10" rx="5" fill="currentColor" />
+          <rect x="12" y="10" width="10" height="44" rx="5" fill="currentColor" />
+          <rect x="12" y="29" width="28" height="10" rx="5" fill="currentColor" />
+          <circle cx="43" cy="49" r="8.5" fill="url(#orbGrad)" />
+          <circle cx="43" cy="49" r="8.5" fill="url(#orbShine)" />
+        </symbol>
+        <!-- Monochrome mark for the tray, a hollow dot instead of the orb. -->
+        <symbol id="markMono" viewBox="0 0 64 64">
+          <rect x="12" y="10" width="40" height="10" rx="5" fill="currentColor" />
+          <rect x="12" y="10" width="10" height="44" rx="5" fill="currentColor" />
+          <rect x="12" y="29" width="28" height="10" rx="5" fill="currentColor" />
+          <circle cx="43" cy="49" r="7" fill="none" stroke="currentColor" stroke-width="3.5" />
+        </symbol>
+        <!-- App icon: the mark on a graphite tile with a blue-to-dusk edge light. -->
+        <symbol id="tile" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="15" fill="#0b0d12" />
+          <rect
+            x=".5"
+            y=".5"
+            width="63"
+            height="63"
+            rx="14.5"
+            fill="none"
+            stroke="url(#orbGrad)"
+            stroke-opacity=".55"
+          />
+          <rect x="15" y="14" width="34" height="8.5" rx="4.25" fill="#fff" />
+          <rect x="15" y="14" width="8.5" height="37" rx="4.25" fill="#fff" />
+          <rect x="15" y="30" width="24" height="8.5" rx="4.25" fill="#fff" />
+          <circle cx="41.5" cy="46.5" r="7.5" fill="url(#orbGrad)" />
+          <circle cx="41.5" cy="46.5" r="7.5" fill="url(#orbShine)" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="shell">
+      <nav class="index" aria-label="Sections">
+        <div class="brand">
+          <svg width="26" height="26" style="color: var(--ink-strong)"><use href="#mark" /></svg> Friday
+        </div>
+        <a href="#idea">The idea</a>
+        <a href="#mark-section">Mark and wordmark</a>
+        <a href="#icons">App icons</a>
+        <a href="#color">Color</a>
+        <a href="#type">Type</a>
+        <a href="#components">Components</a>
+        <a href="#screens">Screens</a>
+        <a href="#apply">Applying it</a>
+        <div class="theme" role="group" aria-label="Preview theme">
+          <button type="button" data-set="light">Light</button>
+          <button type="button" data-set="system" aria-pressed="true">System</button>
+          <button type="button" data-set="dark">Dark</button>
+        </div>
+      </nav>
+
+      <main>
+        <section class="hero" id="idea">
+          <div style="display: grid; gap: 18px">
+            <div class="eyebrow">Friday AI Workplace · brand book v1</div>
+            <h1>The workshop that runs while you are away.</h1>
+            <p class="lead">
+              Friday takes tickets, plans them, writes the code, opens the pull request, and talks back when you ask.
+              The identity should feel like that: a well-lit workshop at night, calm and capable, with one glowing thing
+              in it - the assistant - that is awake.
+            </p>
+            <p class="lead" style="font-size: 15px">
+              Everything below was chosen for the app that exists today: the token system already in
+              <code>index.css</code> stays, the "F" gains a story, the orb becomes the one flourish, and the type stops
+              being Inter.
+            </p>
+          </div>
+          <div class="hero-mark">
+            <svg width="260" height="260" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+          </div>
+        </section>
+
+        <section id="mark-section">
+          <div class="eyebrow">01 · Mark and wordmark</div>
+          <h2>Two lanes and the orb</h2>
+          <p>
+            The letter F, built from the two horizontal lanes of a task board, with the missing lower arm replaced by
+            the orb: the part of the work that Friday does on its own. It reads as an F at 16 px and as "lanes plus a
+            light" at 512 px. The orb is the only element allowed to be a gradient; the lanes are always a single flat
+            color, so the mark survives one-color printing and the tray.
+          </p>
+          <div class="grounds">
+            <div class="ground stage-light">
+              <div class="label">on light</div>
+              <div class="row" style="gap: 28px">
+                <svg width="96" height="96" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+                <div style="display: flex; align-items: center; gap: 12px">
+                  <svg width="40" height="40" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+                  <span
+                    style="
+                      font-family: var(--display);
+                      font-weight: 800;
+                      font-size: 34px;
+                      letter-spacing: -0.025em;
+                      color: var(--ink-strong);
+                    "
+                    >Friday</span
+                  >
+                </div>
+              </div>
+              <div class="row" style="gap: 28px">
+                <svg width="20" height="20" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+                <svg width="16" height="16" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+                <svg width="24" height="24" style="color: var(--muted)"><use href="#markMono" /></svg>
+                <span
+                  style="
+                    font-family: var(--display);
+                    font-weight: 700;
+                    font-size: 18px;
+                    letter-spacing: -0.02em;
+                    color: var(--ink-strong);
+                  "
+                  >Friday <span style="color: var(--muted); font-weight: 500">AI Workplace</span></span
+                >
+              </div>
+            </div>
+            <div class="ground stage-dark">
+              <div class="label">on dark</div>
+              <div class="row" style="gap: 28px">
+                <svg width="96" height="96" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+                <div style="display: flex; align-items: center; gap: 12px">
+                  <svg width="40" height="40" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+                  <span
+                    style="
+                      font-family: var(--display);
+                      font-weight: 800;
+                      font-size: 34px;
+                      letter-spacing: -0.025em;
+                      color: var(--ink-strong);
+                    "
+                    >Friday</span
+                  >
+                </div>
+              </div>
+              <div class="row" style="gap: 28px">
+                <svg width="20" height="20" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+                <svg width="16" height="16" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+                <svg width="24" height="24" style="color: var(--muted)"><use href="#markMono" /></svg>
+                <span
+                  style="
+                    font-family: var(--display);
+                    font-weight: 700;
+                    font-size: 18px;
+                    letter-spacing: -0.02em;
+                    color: var(--ink-strong);
+                  "
+                  >Friday <span style="color: var(--muted); font-weight: 500">AI Workplace</span></span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            Rules: the wordmark is Bricolage Grotesque 800 at −2.5% tracking, always next to the mark or alone, never
+            stacked under it. "AI Workplace" is set lighter and greyer and only appears on the login page, the
+            installer, and the README. Clear space around the mark is the width of one lane.
+          </div>
+        </section>
+
+        <section id="icons">
+          <div class="eyebrow">02 · App icons</div>
+          <h2>One tile, every surface</h2>
+          <p>
+            The tile is graphite with a faint blue-to-dusk edge light, the lanes in white, the orb in color. It is the
+            same asset for the PWA, the Windows installer, the macOS dock and the Linux launcher. The tray gets the
+            monochrome mark so it matches the OS.
+          </p>
+          <div class="icons">
+            <figure>
+              <svg width="128" height="128"><use href="#tile" /></svg>
+              <figcaption>512 · installer, dock</figcaption>
+            </figure>
+            <figure>
+              <svg width="64" height="64"><use href="#tile" /></svg>
+              <figcaption>192 · PWA</figcaption>
+            </figure>
+            <figure>
+              <svg width="32" height="32"><use href="#tile" /></svg>
+              <figcaption>32 · favicon</figcaption>
+            </figure>
+            <figure>
+              <div style="background: #e9ecf2; border-radius: 8px; padding: 8px; display: grid; place-items: center">
+                <svg width="18" height="18" style="color: #1a2030"><use href="#markMono" /></svg>
+              </div>
+              <figcaption>tray, light OS</figcaption>
+            </figure>
+            <figure>
+              <div style="background: #1d222e; border-radius: 8px; padding: 8px; display: grid; place-items: center">
+                <svg width="18" height="18" style="color: #ffffff"><use href="#markMono" /></svg>
+              </div>
+              <figcaption>tray, dark OS</figcaption>
+            </figure>
+            <figure>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  background: var(--panel);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 8px 12px;
+                "
+              >
+                <svg width="18" height="18"><use href="#tile" /></svg
+                ><span style="font-size: 13px; font-weight: 600; color: var(--ink-strong)">Friday</span>
+              </div>
+              <figcaption>browser tab</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="color">
+          <div class="eyebrow">03 · Color</div>
+          <h2>Blue for actions, one warm light for what is alive</h2>
+          <p>
+            The existing palette was close; what it lacked was a reason for each color. Friday Blue is the only action
+            color. Dusk is the orb's second tone and never appears elsewhere. Ember is reserved for the two things that
+            are literally alive: the orb's highlight and the "running" dot. Semantic colors stay separate from the brand
+            and keep their meaning across themes.
+          </p>
+          <h3>Brand</h3>
+          <div class="swatches">
+            <div class="swatch">
+              <div class="chip" style="background: #0c0f16"></div>
+              <div class="meta">
+                <span class="name">Ink</span><span class="hex">#0C0F16</span
+                ><span class="use">strong text, the mark on light</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: #0b0d12"></div>
+              <div class="meta">
+                <span class="name">Graphite</span><span class="hex">#0B0D12</span
+                ><span class="use">dark ground, app icon tile</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: #f3f5f8; border-bottom: 1px solid var(--border)"></div>
+              <div class="meta">
+                <span class="name">Fog</span><span class="hex">#F3F5F8</span><span class="use">light ground</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: linear-gradient(90deg, #4c6ef5 50%, #6e8bff 50%)"></div>
+              <div class="meta">
+                <span class="name">Friday Blue</span><span class="hex">#4C6EF5 · #6E8BFF dark</span
+                ><span class="use">every action, focus, selection</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: linear-gradient(90deg, #8b5cf6 50%, #a78bfa 50%)"></div>
+              <div class="meta">
+                <span class="name">Dusk</span><span class="hex">#8B5CF6 · #A78BFA dark</span
+                ><span class="use">orb only; "about you" lessons</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: linear-gradient(90deg, #ff7a59 50%, #ff8f70 50%)"></div>
+              <div class="meta">
+                <span class="name">Ember</span><span class="hex">#FF7A59 · #FF8F70 dark</span
+                ><span class="use">orb highlight, the live dot. Nothing else.</span>
+              </div>
+            </div>
+          </div>
+          <h3>Neutrals, biased toward blue</h3>
+          <div class="swatches">
+            <div class="swatch">
+              <div class="chip" style="background: #e4e8ef"></div>
+              <div class="meta">
+                <span class="name">Panel 3</span><span class="hex">#E4E8EF · #1D222E</span
+                ><span class="use">pressed, wells</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: #eef1f5"></div>
+              <div class="meta">
+                <span class="name">Panel 2</span><span class="hex">#EEF1F5 · #171B24</span
+                ><span class="use">hover, secondary surfaces</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: #ffffff; border-bottom: 1px solid var(--border)"></div>
+              <div class="meta">
+                <span class="name">Panel</span><span class="hex">#FFFFFF · #12151C</span
+                ><span class="use">cards, dialogs</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: #5e6678"></div>
+              <div class="meta">
+                <span class="name">Slate</span><span class="hex">#5E6678 · #8A93A6</span
+                ><span class="use">secondary text</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: #98a0b0"></div>
+              <div class="meta">
+                <span class="name">Faint</span><span class="hex">#98A0B0 · #5D6478</span
+                ><span class="use">hints, ids, timestamps</span>
+              </div>
+            </div>
+          </div>
+          <h3>Semantic (unchanged, and never used as decoration)</h3>
+          <div class="swatches">
+            <div class="swatch">
+              <div class="chip" style="background: linear-gradient(90deg, #0d8f4f 50%, #3fce7c 50%)"></div>
+              <div class="meta">
+                <span class="name">Done</span><span class="hex">#0D8F4F · #3FCE7C</span
+                ><span class="use">done, merged, helped</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: linear-gradient(90deg, #a86400 50%, #f2b13d 50%)"></div>
+              <div class="meta">
+                <span class="name">Waiting</span><span class="hex">#A86400 · #F2B13D</span
+                ><span class="use">needs you, P1</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background: linear-gradient(90deg, #dc3d4c 50%, #f0616d 50%)"></div>
+              <div class="meta">
+                <span class="name">Failed</span><span class="hex">#DC3D4C · #F0616D</span
+                ><span class="use">failed, destructive, P0</span>
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            The five selectable accents (indigo, violet, emerald, amber, rose) stay as a user preference; they replace
+            Friday Blue for actions, never Dusk or Ember. The orb keeps its own gradient regardless of accent, so the
+            assistant looks the same on every install.
+          </div>
+        </section>
+
+        <section id="type">
+          <div class="eyebrow">04 · Type</div>
+          <h2>A voice with a jaw, and a body that gets out of the way</h2>
+          <p>
+            Bricolage Grotesque for the wordmark, page titles, column headings and the assistant's spoken line: slightly
+            condensed, warm, unmistakable at 800. Instrument Sans for everything you read at 13 px: it is quieter than
+            Inter and its numerals sit better in tables. JetBrains Mono stays for ids, keys and diffs.
+          </p>
+          <div class="typespec">
+            <div class="line">
+              <span class="spec">display / 800 / 44 px / −2.5%</span
+              ><span
+                style="
+                  font-family: var(--display);
+                  font-weight: 800;
+                  font-size: 44px;
+                  letter-spacing: -0.025em;
+                  line-height: 1;
+                  color: var(--ink-strong);
+                "
+                >Friday</span
+              >
+            </div>
+            <div class="line">
+              <span class="spec">title / 700 / 22 px / −1%</span
+              ><span
+                style="
+                  font-family: var(--display);
+                  font-weight: 700;
+                  font-size: 22px;
+                  letter-spacing: -0.01em;
+                  color: var(--ink-strong);
+                "
+                >What do you want to build?</span
+              >
+            </div>
+            <div class="line">
+              <span class="spec">heading / 700 / 15 px</span
+              ><span style="font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink-strong)"
+                >Known failures in this situation</span
+              >
+            </div>
+            <div class="line">
+              <span class="spec">column / 700 / 12 px / +2% caps</span
+              ><span
+                style="
+                  font-family: var(--display);
+                  font-weight: 700;
+                  font-size: 12px;
+                  letter-spacing: 0.02em;
+                  text-transform: uppercase;
+                  color: var(--muted);
+                "
+                >Waiting on you · 2</span
+              >
+            </div>
+            <div class="line">
+              <span class="spec">body / 400 / 13.5 px / 1.5</span
+              ><span style="font-size: 13.5px"
+                >Friday reads the repos, decides what it can, and comes back with a plan and at most two
+                questions.</span
+              >
+            </div>
+            <div class="line">
+              <span class="spec">label / 500 / 11.5 px / +8% caps</span
+              ><span
+                style="
+                  font-size: 11.5px;
+                  font-weight: 500;
+                  letter-spacing: 0.08em;
+                  text-transform: uppercase;
+                  color: var(--muted);
+                "
+                >Priority</span
+              >
+            </div>
+            <div class="line">
+              <span class="spec">mono / 500 / 12 px</span
+              ><span class="mono" style="font-size: 12px; font-weight: 500"
+                >FRI-42 · run 33 · friday/42-assistant-reference</span
+              >
+            </div>
+            <div class="line">
+              <span class="spec">spoken / display 600 / 15 px</span
+              ><span style="font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--ink-strong)"
+                >Moved Fix OAuth redirect to ready and opened it.</span
+              >
+            </div>
+          </div>
+        </section>
+
+        <section id="components">
+          <div class="eyebrow">05 · Components</div>
+          <h2>Same parts, sharper edges</h2>
+          <p>
+            Radii step down to 9 px on controls and 14 px on cards so surfaces read as tools rather than pillows.
+            Buttons keep the flat Friday Blue fill. Cards get a hairline border and a soft shadow, never both heavy. The
+            orb is the only thing that glows.
+          </p>
+          <div class="grounds">
+            <div class="ground stage-light">
+              <div class="label">on light</div>
+              <div class="row">
+                <button class="btn primary">New task</button><button class="btn">Cancel</button
+                ><button class="btn danger">Stop all</button>
+              </div>
+              <div class="row">
+                <span class="badge ok">Done</span><span class="badge warn">Waiting on you</span
+                ><span class="badge danger">Failed</span><span class="badge blue">P2</span
+                ><span
+                  ><span class="dot live"></span>
+                  <span style="font-size: 12.5px; color: var(--muted)">running</span></span
+                >
+              </div>
+              <div class="card">
+                <div style="display: flex; justify-content: space-between">
+                  <span class="id">FRI-42</span><span class="badge blue">P1</span>
+                </div>
+                <div class="title">Have Friday assistant always reference prefixed ids</div>
+                <div style="font-size: 12.5px; color: var(--muted)">Feature · sync with main · PR #32</div>
+              </div>
+              <div class="row">
+                <span class="orb listening" style="width: 48px; height: 48px"></span
+                ><span class="orb" style="width: 32px; height: 32px"></span
+                ><span style="font-size: 12.5px; color: var(--muted)">the orb: idle, listening</span>
+              </div>
+            </div>
+            <div class="ground stage-dark">
+              <div class="label">on dark</div>
+              <div class="row">
+                <button class="btn primary">New task</button><button class="btn">Cancel</button
+                ><button class="btn danger">Stop all</button>
+              </div>
+              <div class="row">
+                <span class="badge ok">Done</span><span class="badge warn">Waiting on you</span
+                ><span class="badge danger">Failed</span><span class="badge blue">P2</span
+                ><span
+                  ><span class="dot live"></span>
+                  <span style="font-size: 12.5px; color: var(--muted)">running</span></span
+                >
+              </div>
+              <div class="card">
+                <div style="display: flex; justify-content: space-between">
+                  <span class="id">FRI-42</span><span class="badge blue">P1</span>
+                </div>
+                <div class="title">Have Friday assistant always reference prefixed ids</div>
+                <div style="font-size: 12.5px; color: var(--muted)">Feature · sync with main · PR #32</div>
+              </div>
+              <div class="row">
+                <span class="orb listening" style="width: 48px; height: 48px"></span
+                ><span class="orb" style="width: 32px; height: 32px"></span
+                ><span style="font-size: 12.5px; color: var(--muted)">the orb: idle, listening</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="screens">
+          <div class="eyebrow">06 · Screens</div>
+          <h2>How it lands in the app</h2>
+          <p>
+            The Tasks page with the new header, column headings in the display face, prefixed ids in mono, and the
+            assistant's HUD in its corner.
+          </p>
+          <div class="app stage-dark">
+            <div class="topbar">
+              <svg width="22" height="22" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+              <span style="font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink-strong)"
+                >Friday AI</span
+              >
+              <div class="tabs">
+                <span>Whiteboard</span><span class="active">Tasks</span><span>Chat</span><span>Workflows</span
+                ><span>Memory</span><span>Settings</span>
+              </div>
+              <span style="margin-left: auto" class="badge blue">auto-run on</span>
+            </div>
+            <div class="body">
+              <div class="col">
+                <h4>Ready <span>3</span></h4>
+                <div class="card">
+                  <div style="display: flex; justify-content: space-between">
+                    <span class="id">FRI-44</span><span class="badge blue">P2</span>
+                  </div>
+                  <div class="title">Dictation into task specs</div>
+                </div>
+                <div class="card">
+                  <div style="display: flex; justify-content: space-between">
+                    <span class="id">FRI-45</span><span class="badge warn">P1</span>
+                  </div>
+                  <div class="title">Named tunnel mode</div>
+                </div>
+              </div>
+              <div class="col">
+                <h4>
+                  Running <span><span class="dot live"></span></span>
+                </h4>
+                <div class="card">
+                  <div style="display: flex; justify-content: space-between">
+                    <span class="id">FRI-43</span><span class="badge blue">P2</span>
+                  </div>
+                  <div class="title">Smooth out voice experience</div>
+                  <div style="font-size: 12px; color: var(--muted)">
+                    build · implementer · <span class="mono">&gt; Edit AssistantProvider.tsx</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <h4>In review <span>1</span></h4>
+                <div class="card">
+                  <div style="display: flex; justify-content: space-between">
+                    <span class="id">FRI-42</span><span class="badge ok">PR #32</span>
+                  </div>
+                  <div class="title">Assistant references prefixed ids</div>
+                  <div style="font-size: 12px; color: var(--muted)">+118 −25 · CI passed</div>
+                </div>
+              </div>
+            </div>
+            <div class="hud">
+              <span class="orb listening" style="width: 48px; height: 48px; flex: none"></span>
+              <div style="min-width: 0; flex: 1">
+                <div class="said">move the tunnel task to ready</div>
+                <div class="reply">Moved Named tunnel mode to ready.</div>
+                <span class="chip">✓ FRI-45 · moved to ready</span>
+              </div>
+            </div>
+          </div>
+          <div class="app stage-light" style="margin-top: 18px">
+            <div class="topbar">
+              <svg width="22" height="22" style="color: var(--ink-strong)"><use href="#mark" /></svg>
+              <span style="font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink-strong)"
+                >Friday AI</span
+              >
+              <div class="tabs">
+                <span class="active">Whiteboard</span><span>Tasks</span><span>Chat</span><span>Workflows</span
+                ><span>Memory</span><span>Settings</span>
+              </div>
+            </div>
+            <div style="padding: 34px 28px; display: grid; gap: 14px; max-width: 640px">
+              <div style="display: flex; align-items: center; gap: 10px">
+                <span class="orb" style="width: 30px; height: 30px"></span
+                ><span
+                  style="
+                    font-family: var(--display);
+                    font-weight: 700;
+                    font-size: 22px;
+                    letter-spacing: -0.01em;
+                    color: var(--ink-strong);
+                  "
+                  >What do you want to build?</span
+                >
+              </div>
+              <div class="card" style="padding: 14px 16px; min-height: 96px; color: var(--faint); font-size: 13.5px">
+                Rework how workflows are edited so a stage can be reordered by drag...
+              </div>
+              <div class="row">
+                <button class="btn">Medium effort</button><button class="btn">Sonnet</button
+                ><span style="flex: 1"></span><button class="btn primary">Think it through</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="apply">
+          <div class="eyebrow">07 · Applying it</div>
+          <h2>What changes in the code</h2>
+          <p>
+            This is a small change set because the token system stays. The work is swapping faces, adding two brand
+            tokens, and replacing the placeholder "F" everywhere it appears.
+          </p>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Where</th>
+                  <th>Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>packages/web/index.html</code></td>
+                  <td>
+                    Load Bricolage Grotesque, Instrument Sans, JetBrains Mono from Google Fonts; replace the inline
+                    favicon with the tile.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>packages/web/src/index.css</code></td>
+                  <td>
+                    Add <code>--font-display</code> (Bricolage) and set <code>--font-sans</code> to Instrument Sans. Add
+                    <code>--dusk</code> and <code>--ember</code> tokens for both themes. Point the orb gradient at them.
+                    Radii: controls 9 px, cards 14 px.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>public/icon.svg</code>, <code>icon-192.png</code>, <code>icon-512.png</code>,
+                    <code>apple-touch-icon.png</code>
+                  </td>
+                  <td>Regenerate from the tile symbol on this page.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>packages/desktop/build/icon.png</code>, <code>icon.ico</code>, <code>scripts/friday.ico</code>
+                  </td>
+                  <td>
+                    Same tile; a separate monochrome tray icon (<code>tray.png</code>, 32 px, white) and the tray code
+                    picks it by OS theme.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>layout/AppShell.tsx</code>, <code>ProjectShell.tsx</code>, <code>Login.tsx</code>,
+                    <code>Setup.tsx</code>
+                  </td>
+                  <td>
+                    Mark + wordmark in the sidebar and project header; "Friday AI Workplace" lockup on login and setup
+                    only.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Headings across pages</td>
+                  <td>
+                    Page titles, column headings and the whiteboard question move to the display face via one utility
+                    class (<code>.font-display</code>).
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>assistant/AssistantPanel.tsx</code></td>
+                  <td>
+                    Friday's spoken line in the display face; the "running" dot and the orb's highlight use Ember.
+                  </td>
+                </tr>
+                <tr>
+                  <td>README, installer, release notes</td>
+                  <td>Wordmark and one-line descriptor: "The workshop that runs while you are away."</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            Deliberately not changed: the five selectable accents, the semantic colors, the board's structure, and the
+            dark-first default. The point of this pass is that Friday looks like one considered thing, not that it looks
+            different.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Theme preview: explicit choice stamps data-theme; "system" removes the stamp.
+      const root = document.documentElement;
+      const buttons = document.querySelectorAll('nav.index .theme button');
+      const apply = v => {
+        if (v === 'system') root.removeAttribute('data-theme');
+        else root.setAttribute('data-theme', v);
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === v)));
+        try {
+          localStorage.setItem('friday-brand-theme', v);
+        } catch {}
+      };
+      buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.set)));
+      try {
+        const saved = localStorage.getItem('friday-brand-theme');
+        if (saved) apply(saved);
+      } catch {}
+    </script>
+  </body>
+</html>

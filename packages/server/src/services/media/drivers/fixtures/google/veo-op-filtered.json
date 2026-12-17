@@ -1,0 +1,10 @@
+{
+  "name": "models/veo-3.1-generate-preview/operations/abc123def456",
+  "done": true,
+  "response": {
+    "generateVideoResponse": {
+      "raiMediaFilteredCount": 1,
+      "raiMediaFilteredReasons": ["The prompt could not be submitted. It may contain words that violate Google policy."]
+    }
+  }
+}

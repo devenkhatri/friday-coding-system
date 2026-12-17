@@ -1,0 +1,39 @@
+{
+  "name": "@friday/server",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --no-warnings --import tsx src/index.ts",
+    "dev": "node --no-warnings --watch --import tsx src/index.ts",
+    "doctor": "node --no-warnings --import tsx src/doctor-cli.ts",
+    "seed": "node --no-warnings --import tsx src/seed-cli.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@friday/computer": "*",
+    "@friday/e2e": "*",
+    "cookie-parser": "^1.4.7",
+    "diff": "^9.0.0",
+    "express": "^5.1.0",
+    "js-yaml": "^4.1.0",
+    "pngjs": "^5.0.0",
+    "tsx": "^4.23.13",
+    "web-push": "^3.6.7",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/web-push": "^3.6.4",
+    "@vitest/coverage-v8": "^4.1.11",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.11"
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Friday app icon: the mark on a graphite tile with a blue-to-dusk edge light. Export to 512/192/32 PNG and .ico. -->
+  <defs>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e8bff"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#ff7a59"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".35" cy=".28" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="#0b0d12"/>
+  <rect x="4" y="4" width="504" height="504" rx="116" fill="none" stroke="url(#orb)" stroke-opacity=".55" stroke-width="8"/>
+  <g fill="#ffffff">
+    <rect x="120" y="112" width="272" height="68" rx="34"/>
+    <rect x="120" y="112" width="68" height="296" rx="34"/>
+    <rect x="120" y="240" width="192" height="68" rx="34"/>
+  </g>
+  <circle cx="332" cy="372" r="60" fill="url(#orb)"/>
+  <circle cx="332" cy="372" r="60" fill="url(#shine)"/>
+</svg>

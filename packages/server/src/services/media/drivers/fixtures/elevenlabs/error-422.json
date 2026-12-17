@@ -1,0 +1,9 @@
+{
+  "detail": [
+    {
+      "loc": ["body", "duration_seconds"],
+      "msg": "ensure this value is less than or equal to 30",
+      "type": "value_error"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+name: Quickfix
+description: >
+  One stage, no gates. For tiny, unambiguous changes such as copy edits, config tweaks, or one-line
+  fixes where review happens on the PR.
+stages:
+  - id: implement
+    title: Implement
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    retry: 1
+    maxTurns: 50
+    prompt: |
+      Make the requested change. Keep it minimal and match the existing style.
+      If the repo has a fast test command, run it to make sure nothing broke.
+      If the request is actually NOT tiny and unambiguous, stop and say so in a FRIDAY_QUESTION
+      recommending the Feature or Bugfix workflow instead.
+  - id: sync
+    title: Sync with main
+    model: sonnet
+    permissionMode: acceptEdits
+    allowedTools:
+      - Read
+      - Glob
+      - Grep
+      - Edit
+      - Write
+      - Bash
+    gate: auto
+    retry: 1
+    maxTurns: 60
+    timeoutMin: 25
+    prompt: >-
+      Bring this branch up to date with its base branch before the PR is opened.
+
+      1. Commit all current work on this branch with a clear message (this stage is the explicit
+      exception to the no-commit rule).
+
+      2. Run "git fetch origin". If there is no origin remote, or the base branch has no commits
+      missing from this branch, report done with "already up to date".
+
+      3. Merge the latest base branch into this branch: git merge origin/<base branch named in your
+      working rules>.
+
+      4. If there are conflicts, resolve each one by understanding the intent of both sides and
+      keeping both behaviors working together. Never resolve a conflict by simply discarding the
+      base branch's side.
+
+      5. Conclude the merge commit, then run the project's typecheck/tests/build to prove the merged
+      result still works, and fix any breakage the merge introduced.
+
+      Your summary must state whether a merge happened, which files conflicted, and how each
+      conflict was resolved.
+finalize:
+  commit: true
+  pr: auto
+reflection:
+  model: haiku

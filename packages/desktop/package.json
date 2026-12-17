@@ -1,0 +1,26 @@
+{
+  "name": "@friday/desktop",
+  "version": "0.3.2",
+  "private": true,
+  "description": "Friday AI Workplace desktop app",
+  "author": "Friday AI Workplace",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/bundle-server.mjs",
+    "start": "electron .",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dist": "npm run build && electron-builder --config electron-builder.yml",
+    "dist:dir": "npm run build && electron-builder --config electron-builder.yml --dir",
+    "publish": "electron-builder --config electron-builder.yml --publish always"
+  },
+  "devDependencies": {
+    "electron": "44.1.1",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.0"
+  }
+}

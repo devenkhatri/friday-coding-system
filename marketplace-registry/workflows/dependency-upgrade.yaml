@@ -1,0 +1,113 @@
+name: Dependency upgrade
+description: >
+  Bump one or more dependencies, build, run the suite, read what actually changed, and report
+  what it could not resolve. Mechanical and frequent: the value is in doing the changelog
+  reading properly rather than bumping and hoping.
+stages:
+  - id: survey
+    title: Survey
+    model: opus
+    permissionMode: default
+    allowedTools:
+      - Read
+      - Glob
+      - Grep
+      - Bash
+    gate: human
+    retry: 1
+    maxTurns: 60
+    timeoutMin: 25
+    prompt: >-
+      Work out exactly what this upgrade involves, before changing anything.
+
+      Find the current and target versions. Read the changelog or release notes between them -
+      fetch them if you can, and say so if you could not. Identify every breaking change that
+      touches how this repo actually uses the dependency, checked against the real call sites
+      rather than assumed from the version number.
+
+      Say plainly whether this is a routine bump or one that needs code changes, and list the call
+      sites that will have to move. If the upgrade drags in a major version of something else, say
+      that too.
+
+      Your summary is what a human approves before any code is touched, so it must be honest about
+      risk. A gate follows this stage.
+  - id: upgrade
+    title: Upgrade
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    retry: 2
+    maxTurns: 90
+    timeoutMin: 40
+    prompt: >-
+      Perform the upgrade the survey described.
+
+      Update the manifest and the lockfile using the project's own package manager - never hand-edit
+      a lockfile. Install, then fix the call sites the survey identified.
+
+      Run the build and the full test suite. Fix what the upgrade broke, and only that: an unrelated
+      failure that was already there is worth reporting, not worth fixing here.
+
+      Attach evidence on your stage result: the install output and the final test run, as text.
+
+      If the upgrade cannot be completed - a peer dependency conflict, a breaking change with no
+      clean migration - stop and report it as a failed stage with what you tried. A half-applied
+      upgrade is worse than none.
+  - id: verify
+    title: Verify
+    model: sonnet
+    permissionMode: acceptEdits
+    gate: auto
+    retry: 2
+    maxTurns: 60
+    timeoutMin: 30
+    prompt: >-
+      Prove the upgrade is safe to merge.
+
+      Run the build, the whole test suite, and the project's lint and typecheck if it has them.
+      Exercise the parts of the app that use the upgraded dependency most directly.
+
+      Attach the final results as evidence, as text. Your summary must state the versions before
+      and after, what changed in the code because of it, and anything a reviewer should watch for
+      in production.
+  - id: sync
+    title: Sync with main
+    model: sonnet
+    permissionMode: acceptEdits
+    allowedTools:
+      - Read
+      - Glob
+      - Grep
+      - Edit
+      - Write
+      - Bash
+    gate: auto
+    retry: 1
+    maxTurns: 60
+    timeoutMin: 25
+    prompt: >-
+      Bring this branch up to date with its base branch before the PR is opened.
+
+      1. Commit all current work on this branch with a clear message (this stage is the explicit
+      exception to the no-commit rule).
+
+      2. Run "git fetch origin". If there is no origin remote, or the base branch has no commits
+      missing from this branch, report done with "already up to date".
+
+      3. Merge the latest base branch into this branch: git merge origin/<base branch named in your
+      working rules>.
+
+      4. If there are conflicts, resolve each one by understanding the intent of both sides and
+      keeping both behaviors working together. A lockfile conflict is resolved by re-running the
+      package manager's install, never by hand-merging the lockfile.
+
+      5. Conclude the merge commit, then run the project's typecheck/tests/build to prove the merged
+      result still works, and fix any breakage the merge introduced.
+
+      Your summary must state whether a merge happened, which files conflicted, and how each
+      conflict was resolved.
+finalize:
+  commit: true
+  pr: auto
+reflection:
+  model: haiku

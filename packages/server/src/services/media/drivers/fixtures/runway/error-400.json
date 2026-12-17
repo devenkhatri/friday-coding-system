@@ -1,0 +1,1 @@
+{ "error": "Invalid asset aspect ratio.", "issues": [{ "path": ["ratio"], "message": "Invalid enum value" }] }

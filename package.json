@@ -1,0 +1,45 @@
+{
+  "name": "friday",
+  "version": "0.2.0",
+  "description": "Friday AI Workplace - a task board whose tickets are executed by AI agents on your own machines",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/computer",
+    "packages/server",
+    "packages/web",
+    "packages/desktop",
+    "packages/e2e"
+  ],
+  "scripts": {
+    "start": "npm run start -w @friday/server",
+    "dev:server": "npm run dev -w @friday/server",
+    "dev:web": "npm run dev -w @friday/web",
+    "build": "npm run build -w @friday/web",
+    "build:server": "npm run build -w @friday/server",
+    "desktop": "npm run build && npm run build:server && npm run build -w @friday/desktop && npm run start -w @friday/desktop",
+    "dist:desktop": "npm run build && npm run build:server && npm run dist -w @friday/desktop",
+    "test:web": "npm run test -w @friday/web",
+    "typecheck": "npm run typecheck -w @friday/shared && npm run typecheck -w @friday/computer && npm run typecheck -w @friday/server && npm run typecheck -w @friday/web && npm run typecheck -w @friday/desktop",
+    "test": "npm run test -w @friday/server && npm run test -w @friday/computer && npm run test -w @friday/web && npm run test -w @friday/e2e",
+    "test:coverage": "npm run test:coverage -w @friday/server && npm run test:coverage -w @friday/web",
+    "doctor": "npm run doctor -w @friday/server",
+    "release:desktop": "npm run build && npm run build:server && npm run build -w @friday/desktop && npm run publish -w @friday/desktop",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint ."
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.5.6",
+    "globals": "^17.12.0",
+    "prettier": "^3.9.6",
+    "typescript-eslint": "^8.69.0"
+  }
+}

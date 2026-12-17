@@ -1,0 +1,12 @@
+{
+  "b1c2d3e4-0000-4000-8000-000000000001": {
+    "prompt": [3, "b1c2d3e4-0000-4000-8000-000000000001", {}, {}, ["58"]],
+    "outputs": {
+      "58": {
+        "images": [{ "filename": "clip_00001_.mp4", "subfolder": "friday", "type": "output" }],
+        "animated": [true]
+      }
+    },
+    "status": { "status_str": "success", "completed": true, "messages": [] }
+  }
+}

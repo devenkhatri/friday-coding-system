@@ -1,0 +1,54 @@
+Friday AI Workplace :-
+
+A workplace software which runs on machine ( Windows/MAC/Linux ) ( has a Web UI for interface handling )
+
+Some terminology which need to be followed & understand in this software :-
+
+Users - 
+- Can login via google or create an account using email and password. ( simple user )
+- Can link multiple Systems.
+- Can create multiple Projects.
+
+Systems - 
+- Each User can install the Friday AI Software ( Or Service need to decide how ) in it's Windows/Linux/Mac OS System. 
+- This system get linked to his User. 
+- Once he run the Friday AI, It will be up and running and he can control this system workplace from his Web UI interface.
+- Each System has multiple Project Setups. ( User can clone same project to another system too )
+
+Agents - 
+- Each System will need to have an AI Agent.
+- Initially we will connect Claude. Users have to login to Claude account in each system.
+
+Project - 
+- A User can create his own projects or join someone else Project.
+- A User can invite another user to his own project.
+- A Project can be clone in a single system ( which simply means cloning all the Project's Repo inside Project Name folder ).
+- Each project need it's own GitHub Login. GitHub Repos can be clone inside each Project. 
+- User Can clone Projects from one System to another. And Also Share the Projects to other Users.
+- Shared User GitHub account should also have the Repos access which are inside this Project.
+- Understand Projects like upper level folders and clone repos are inside it.
+
+
+Tasks Board - 
+- Each Project has it's own Tasks Board, similar basic flow as Jira, Trello, Linear, move tickets, assign tickets, add description, assign child tickets, add images, comments, priority, duration. Basic things we can do in a Kanban board. Simple!.
+- User will not manually work on the Tasks. User will start the Task with a Workflow. Now what are workflows?
+
+Workflow -
+- Using Friday AI we will create workflows. Not Every Task is same, so we will create different workflows for AI agents to work on each Task. ( Need to brainstorm on this Idea how it should work ).
+- When we Start a Task using workflow, It will create a worktree branch and start working on that task. Based on WorkFlow created it will launch multiple agent windows, and execute end to end development to testing to PR cycle.
+
+
+So basically Friday AI is an end to end development cycle of any product. Based on workflow created, we can automate the flow without any human intervention. 
+
+What I want is AI will work on each and every task and do e2e development. Decisions which are accurate based on context will be taken automatically. And which requires Human Decision, such questions can be asked in form of MCQ in same Task in Task board and will continue again on that work. 
+
+And This Friday AI will learn from itself. It will improve itself, based on previous mistakes and makes notes from it, based on project level, system level as well as global level. It will develop it's own intelligence. Global Level should not be relevant to a single project or user but his own Friday AI general intelligence which will be improved. System level will handle and improve itself based on what is required on that system. And Project level will keep project level context and improvements, so new system with same projects will not make same mistake.
+
+Brain storm on this idea and ask me as much decision questions as you can and draft me a proper development plan for this Friday AI software.
+
+
+
+
+
+
+ 

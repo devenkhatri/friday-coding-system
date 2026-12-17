@@ -1,0 +1,20 @@
+{
+  "id": "int_music_1",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "text",
+          "text": "[Verse 1] ..."
+        },
+        {
+          "type": "audio",
+          "mime_type": "audio/mpeg",
+          "data": "SUQzTVAzREFUQQ=="
+        }
+      ]
+    }
+  ]
+}

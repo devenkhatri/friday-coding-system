@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Friday mark: two lanes of a task board form the F; the orb is the arm Friday does itself. -->
+  <defs>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e8bff"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#ff7a59"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".35" cy=".28" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g fill="currentColor">
+    <rect x="12" y="10" width="40" height="10" rx="5"/>
+    <rect x="12" y="10" width="10" height="44" rx="5"/>
+    <rect x="12" y="29" width="28" height="10" rx="5"/>
+  </g>
+  <circle cx="43" cy="49" r="8.5" fill="url(#orb)"/>
+  <circle cx="43" cy="49" r="8.5" fill="url(#shine)"/>
+</svg>

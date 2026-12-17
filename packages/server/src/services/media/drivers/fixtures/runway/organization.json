@@ -1,0 +1,8 @@
+{
+  "tier": {
+    "maxMonthlyCreditSpend": 1000,
+    "models": { "gen4.5": { "maxConcurrentGenerations": 1, "maxDailyGenerations": 50 } }
+  },
+  "creditBalance": 250,
+  "usage": { "models": {} }
+}

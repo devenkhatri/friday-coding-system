@@ -1,0 +1,16 @@
+{
+  "id": "int_img_1",
+  "status": "completed",
+  "steps": [
+    {
+      "type": "model_output",
+      "content": [
+        {
+          "type": "image",
+          "mime_type": "image/png",
+          "data": "UE5HREFUQQ=="
+        }
+      ]
+    }
+  ]
+}

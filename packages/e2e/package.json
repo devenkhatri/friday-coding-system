@@ -1,0 +1,27 @@
+{
+  "name": "@friday/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Friday's flow helper: drives the app under test in a browser, records the flow, and writes the evidence manifest",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./changed": {
+      "types": "./src/changed.d.mts",
+      "default": "./src/changed.mjs"
+    }
+  },
+  "bin": {
+    "friday-e2e": "bin/run.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/android.test.mjs test/browser-host.test.mjs test/changed.test.mjs test/flow.test.mjs test/fsx.test.mjs",
+    "test:voice": "node --test test/voice.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

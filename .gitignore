@@ -1,0 +1,25 @@
+node_modules/
+data/
+projects/
+memory/
+packages/web/dist/
+*.log
+coverage/
+
+scripts/friday.ico
+
+packages/server/dist/
+scripts/FridayDesktop.vbs
+
+verify-screenshots/
+e2e-evidence/
+
+# Files Friday stages into a worktree for an agent to read; never commit them.
+.friday/attachments/
+.friday/docs/
+
+# Local environment secrets and OS artifacts
+.env
+.env.*
+!.env.docker.example
+%SystemDrive%/

@@ -1,0 +1,25 @@
+.git
+.github
+**/node_modules
+**/dist
+data
+projects
+memory
+coverage
+verify-screenshots
+e2e-evidence
+e2e
+docs
+scripts
+packages/desktop/build
+packages/desktop/release
+packages/desktop/server
+packages/desktop/src
+packages/web/public/vad
+*.log
+.env
+.env.*
+!.env.docker.example
+%SystemDrive%
+"Friday AI Workplace -.txt"
+PLAN.md

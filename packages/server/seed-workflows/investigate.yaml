@@ -1,0 +1,62 @@
+name: Investigate
+description: >
+  Read-only. Answers a question about the code and recommends what to do, without changing
+  anything or opening a PR. Use it before committing to work: "why is this slow", "what would
+  it take to add X", "where does this actually break".
+stages:
+  - id: investigate
+    title: Investigate
+    rung: think
+    permissionMode: default
+    gate: agent
+    retry: 1
+    maxTurns: 80
+    timeoutMin: 30
+    prompt: >-
+      Answer the question in this ticket by reading the code. Change nothing: no edits, no commits,
+      no new files. Bash is for looking, never for modifying the repo.
+
+      Work from evidence, not from what the code ought to look like: follow the real call paths,
+      read the tests that cover the area, and check git history when the question is "why is this
+      like this".
+
+      Your summary is the deliverable, so write it for a person deciding what to do next: the
+      answer in the first two sentences, then what you found citing files and line ranges, then
+      what you would do about it and what it would cost (say so if the honest answer is "leave it
+      alone"), then what you could not determine and what would settle it.
+
+      Attach evidence for anything you measured or ran - the command and its output as text. If you
+      are guessing, say you are guessing rather than dressing it up.
+  - id: report
+    title: Report
+    rung: mechanical
+    permissionMode: default
+    allowedTools:
+      - Read
+      - Glob
+      - Grep
+    gate: human
+    retry: 1
+    maxTurns: 20
+    timeoutMin: 15
+    prompt: >-
+      Turn the investigation into the note that goes on the ticket. Keep every finding and every
+      file reference; drop the narrative of how you searched.
+
+      Lead with the answer and the recommendation, then the evidence, then the open questions. This
+      stage is where a human reads the result and decides, so make the decision easy to make: what
+      to do, why, and what it costs.
+
+      When your recommendation is a specific piece of work someone should file as its own ticket,
+      say so in the result marker as well as in the note: FRIDAY_STAGE_RESULT may carry
+      "proposed_task": {"title": "...", "description": "..."}, and Friday offers exactly those words
+      on the ticket as a follow-up task to create. Write the description as a ticket rather than as a
+      summary of what you found: what to change, why, the files it touches, and how to tell it is
+      done. Leave the field out entirely when the honest answer is that nothing needs doing, or when
+      what to do next is still a question rather than a piece of work.
+finalize:
+  commit: false
+  pr: skip
+  sync: false
+reflection:
+  model: haiku
